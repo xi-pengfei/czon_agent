@@ -197,6 +197,6 @@ I haven't installed dependencies or run it yet. What do you want to change? Tell
 
 1. **部署规模：** 一台服务器私有化，还是要支持 K8s？大概多少用户？这决定沙箱用 Docker 还是 K8s Pod。
 2. **第一个落地场景：** 先接哪个 SSO（钉钉 / 企微 / 飞书），哪个业务系统（金蝶？）。
-3. **GitHub 推送凭证：** 还没配好，所以这条回答和上一条都只在本地提交了，没推上去。请在你自己的终端运行 `gh auth login`（没装的话先 `brew install gh`），配好后告诉我。
+3. **GitHub 推送：** 现在已经可以推送了。之前两条回答和 `czon_agent2` 分支都已推到 GitHub，以后每次回答都会自动更新到这个文件。
 
 如果没有异议，下一步我在 `czon_agent2` 上写第0层和第1层的设计文档。
