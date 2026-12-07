@@ -200,3 +200,96 @@ I haven't installed dependencies or run it yet. What do you want to change? Tell
 3. **GitHub 推送：** 现在已经可以推送了。之前两条回答和 `czon_agent2` 分支都已推到 GitHub，以后每次回答都会自动更新到这个文件。
 
 如果没有异议，下一步我在 `czon_agent2` 上写第0层和第1层的设计文档。
+
+---
+
+## 2026-12-08 · 回答 6：自研还是基于开源底座；hollysys 架构的衔接；computer use
+
+### 1. 回答记录也同步到 czon_agent2
+
+好的。从这条开始，每次回答都会同时更新到 `main` 和 `czon_agent2` 两个分支，两边的 `docs/claude-replies.md` 内容一样。
+
+### 2. 从头自研，还是在 DeepSeek Harness / pi 这些开源底座上做？
+
+**我的结论：平台层必须自研；智能体运行层继续用我们自己的轻量实现，但对外全部采用开源标准协议（MCP、Skills），computer use 这类重能力直接复用开源驱动。** 不把 DeepSeek Harness 或 pi 当底座。
+
+先看清楚这些开源项目到底提供什么：
+
+| | DeepSeek Harness | pi（badlogic/pi-mono） | 企业主权智能体需要的 |
+|---|---|---|---|
+| 智能体循环、模型适配、工具调用 | 有 | 有 | 需要，但这部分代码量不大（czon 现在约 400 行） |
+| 沙箱 | 有（系统级） | **没有**，官方说明它没有权限系统，按启动用户的权限运行 | 需要 |
+| computer use / 浏览器 | 有（实验性） | 没有 | 需要 |
+| 组织、SSO、多用户权限 | 没有 | 没有 | **核心** |
+| 连接器治理（凭据托管、按人授权、审计） | 只有 MCP 接入 | 没有 | **核心** |
+| 知识库权限、Token 预算、技能审核发布、应用发布、定时任务 | 没有 | 没有 | **核心** |
+| 设计目标 | 开发者在自己电脑上用的单用户工具 | 单用户编程助手 | 服务器上多人共用、集中管控 |
+
+所以客观地说：**这些底座只能帮我们省掉“智能体循环 + 工具调用”这一块，大约占整个主权平台工作量的一到两成**。剩下的八九成（身份、授权、连接器治理、知识库、额度、审核发布、审计）无论选哪条路都得自己写。
+
+为什么不把它们当底座：
+- **成熟度：** DeepSeek Harness 目前还是开发者预览版，官方说配置在版本之间可能变化；computer use 是实验功能，第三方报道说暂时只支持 macOS、默认关闭。企业平台的底座跟着别人的 alpha 版本频繁变，代价很大。
+- **形态不匹配：** 两者都是“一个人在自己电脑上用”的设计。改成“服务器上几百人共用、每个人权限不同”，要改的正是它们最核心的会话、工具、凭据部分，等于把底座拆了重装。
+- **主权：** 运行层直接接触企业 ERP 凭据和业务数据，最好是我们自己完全读得懂、能审计、能修的代码。hollysys 已经有前车之鉴：依赖 WorkBuddy SDK 后，企业额度接口返回 401、积分自动同步一直“待确认”，卡在别人的黑盒里推不动。
+- **语言：** pi 是 TypeScript；czon 是 Python，金蝶、Office 处理、数据分析这些企业脚本也是 Python 生态更顺手。
+
+**但不等于什么都自己造。** 我们“自研平台、站在开放标准上”：
+- **工具和连接器用 MCP 标准：** 市面上现成的 MCP 服务（钉钉、飞书、浏览器、数据库……）直接接，不用重写。
+- **技能用 SKILL.md 标准格式：** czon 现在的格式已经兼容，开源社区的技能可以直接导入。
+- **computer use 复用开源驱动：** 比如 Playwright MCP（浏览器）、Cua Driver MCP（桌面）。我们只负责“谁能用、在哪台电脑上用、要不要确认、记审计”。
+- **运行层留一个接口：** 把“执行一个任务”抽象成一个可替换的运行器。将来如果某个开源底座真的成熟了，或者要做 Web 应用这种重编程任务，可以把它放进 Docker 沙箱里当一个“子执行器”调用（比如平台把“做一个 Web 应用”的任务交给沙箱里的编程智能体），而不需要整体迁移。
+
+一句话：**平台是我们的，协议是开放的，重能力用开源组件，运行器可替换。**
+
+### 3. hollysys 的 Nginx / Redis / Worker 机制和这里衔接吗？
+
+**衔接，而且正好是 czon_agent2 换 PostgreSQL 之后要走的路。** czon 现在是“单进程 + 线程池 + SQLite + 文件锁”，只能跑一个进程、一台机器。hollysys 的结构是（见它的 `deploy/parallel-runtime.md`）：
+
+```
+员工 / SSO
+   ↓
+Nginx（HTTPS、静态页面、反向代理）
+   ↓
+API（可以开多个进程）──── Redis（登录临时状态、限流、多进程之间的实时消息转发）
+   ↓
+PostgreSQL（业务数据 + 任务表 + 任务租约）
+   ↑
+Worker 运行节点 A、B……（从数据库领取任务，执行，写回结果）
+   ↓
+每个任务一个 Docker 沙箱
+```
+
+czon_agent2 我建议照这个思路，但比 hollysys 更简单：
+- **Nginx：** 照搬。负责 HTTPS、静态页面、关闭 SSE 缓冲。
+- **API：** FastAPI，可以开多个进程。
+- **PostgreSQL 当任务队列：** 和 hollysys 一样，由数据库管任务领取和租约（`SELECT … FOR UPDATE SKIP LOCKED`）。好处是任务状态只有一个权威来源，重复投递只执行一次（hollysys 已经验证过 40 条重复投递只触发一次外部调用）。
+- **Redis：** 只做三件事：SSO 临时状态、限流、把 Worker 的实时输出转发给各个 API 进程（发布/订阅）。**不引入 BullMQ 之类的消息队列**（BullMQ 本来就是 Node 的，hollysys 里也只用于诊断）。
+- **Worker：** 独立进程，可以部署在多台机器上，每个任务启动一个 Docker 沙箱。
+- **共享文件存储：** 上传附件、成果文件、技能包放在共享存储，数据库只记索引和权限。
+
+这样一台服务器也能跑（所有角色装在一台），人多了把 Worker 加到第二台、第三台，不用改架构。
+
+### 4. DeepSeek Harness 的 computer use 是网页版吗？
+
+**你没完全看错，但它的“网页版”和我们说的不是一回事。**
+- 据第三方报道（我没能核对到 DeepSeek 官方的发布说明）：v0.1.6-alpha.1（2026-09-15）加入了实验性的 Browser Use 和 Computer Use。Browser Use 可以用 Playwright MCP、Chrome DevTools MCP 或 Stagehand；Computer Use 通过 Cua Driver MCP 或原生驱动控制本机，并截屏。报道说它目前只支持 macOS、默认关闭。Windows 版是社区插件。
+- 关键在于：DeepSeek Harness 的“网页版”（`dsh web`）是**在你自己电脑上启动**的一个本地网页界面。它控制的是**运行它的那台电脑**。如果把它装在服务器上，它的 computer use 控制的就是服务器，而不是员工的电脑。
+
+所以结论不变：**要操作员工自己的电脑，员工电脑上必须跑一个程序**。DeepSeek Harness 本身就是那个装在本机的程序。我们的桌面客户端（本地执行器）做的是同一件事，区别是大脑、权限和审计留在企业服务器上。实现时我们也可以直接复用它用的那些开源驱动（Cua Driver MCP、Playwright MCP）。
+
+### 5、6. 已确认
+
+- **沙箱：** Docker。
+- **第一条落地链路：** 钉钉（SSO 登录 + 组织导入）+ 金蝶（第一个 API 连接器）。
+
+### 7. 你的第 7 条是空的
+
+是还没写完吗？补上我一起考虑。
+
+### 还差一个信息
+
+**部署规模：** 首个客户大概多少人使用、高峰同时有多少任务？是一台服务器还是多台？这决定第一版 Worker 和沙箱怎么配。不知道也没关系，我先按“一台服务器、一两百人、同时 5～10 个任务”来设计，之后可以横向加机器。
+
+**下一步：** 你确认第 2 条的方向（自研平台 + 开放标准 + 可替换运行器）后，我就在 `czon_agent2` 上写第一份设计文档：整体架构（Nginx / API / PostgreSQL / Redis / Worker / Docker 沙箱）+ 钉钉身份和组织模型。
+
+来源：[DeepSeek Harness 官方](https://deepseek.com/harness/en/)、[Ollama 文档：DeepSeek Harness](https://docs.ollama.com/integrations/deepseek-harness)、[v0.1.6-alpha.1 发布消息（X）](https://x.com/dlimeng1/status/2100128540079587768)、[DeepSeek Harness Computer Use 指南](https://aiprofitboardroom.com/blog/deepseek-harness-computer-use/)、[社区 Windows 插件 dsh-computer-use-win](https://github.com/Yu-tao-Li/dsh-computer-use-win)、[pi-mono](https://github.com/badlogic/pi-mono)
