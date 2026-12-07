@@ -293,3 +293,34 @@ czon_agent2 我建议照这个思路，但比 hollysys 更简单：
 **下一步：** 你确认第 2 条的方向（自研平台 + 开放标准 + 可替换运行器）后，我就在 `czon_agent2` 上写第一份设计文档：整体架构（Nginx / API / PostgreSQL / Redis / Worker / Docker 沙箱）+ 钉钉身份和组织模型。
 
 来源：[DeepSeek Harness 官方](https://deepseek.com/harness/en/)、[Ollama 文档：DeepSeek Harness](https://docs.ollama.com/integrations/deepseek-harness)、[v0.1.6-alpha.1 发布消息（X）](https://x.com/dlimeng1/status/2100128540079587768)、[DeepSeek Harness Computer Use 指南](https://aiprofitboardroom.com/blog/deepseek-harness-computer-use/)、[社区 Windows 插件 dsh-computer-use-win](https://github.com/Yu-tao-Li/dsh-computer-use-win)、[pi-mono](https://github.com/badlogic/pi-mono)
+
+---
+
+## 2026-12-08 · 回答 7：第一份设计文档
+
+我在 `czon_agent2` 分支上写好了第一份设计文档，覆盖第0层（底座）和第1层（身份与组织），已推送：
+
+https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-01-architecture-identity.md
+
+**文档要点：**
+
+1. **单台服务器部署：** 一个 Docker Compose 启动 Nginx、API、Worker、PostgreSQL、Redis 五个服务。我按一两百人、高峰同时 5～10 个任务估算，起步建议 16 核、32 GB 内存，上线前要压测确认。进程之间只通过数据库、Redis 和共享目录交互，以后 Worker 挪到第二台机器不用改代码。
+2. **任务执行：** API 只负责收任务。Worker 从 PostgreSQL 领取任务，用租约防止重复执行；Worker 失联时任务标记为“中断，结果待核实”，不会自动重跑。实时输出先写数据库，再经 Redis 转发，断线重连不丢事件。
+3. **沙箱的位置：** 智能体循环留在 Worker 里，只有执行命令和读写文件下沉到 Docker 沙箱。所以模型密钥和连接器凭据只在 Worker 里，沙箱里拿不到。每个任务一个容器：非 root、无网络、看不到代码、数据库和别人的文件，限制 CPU、内存和进程数。
+4. **现有技能的过渡办法：** 金蝶这类直接读 `.env` 凭据的技能，可以在 `SKILL.md` 里声明需要哪些凭据、访问哪些地址。管理员审核通过后，只注入声明的凭据、只放行声明的地址。长期方向是改成连接器。
+5. **身份模型：** 把“人员”“账号”“登录身份”分开。人员来自组织来源（手工 / 钉钉 / API 推送，以后加企微、飞书、OA）；同步来的数据在后台只读，平台自己的角色和额度随时可改。钉钉登录时先按钉钉 userId 匹配，再按工号或手机号跨来源匹配；匹配到就自动开户，匹配不到就拒绝登录。本地管理员密码登录永远保留，作为应急入口。
+6. **钉钉接入：** 支持网页扫码登录和钉钉工作台免登。组织同步分三种：全量同步、事件增量（优先用 Stream 模式，私有化部署不需要公网回调地址）、每晚全量对账。离职人员只标记为不活跃，不删除，历史会话和审计都能对上人。
+7. **实施分 6 步：** M1 数据层 → M2 API/Worker 拆分 → M3 Docker 沙箱 → M4 组织模型 → M5 钉钉 → M6 单机部署。每一步都写了验收标准。
+
+**注意：** 钉钉的接口名称我是根据公开资料和开发者文章写的，还没有对照官方文档逐个核对。文档里已经注明，开发时会实测后再定稿。
+
+**需要你确认的 6 个问题（文档第 10 节）：**
+
+1. 钉钉通讯录里的人第一次登录时，是否自动开户并给“普通员工”角色？我建议自动开户。
+2. 员工离职时，他正在运行的任务是立即停止，还是跑完？我建议立即停止，涉及业务写入的任务这样更安全。
+3. 你们钉钉通讯录里的工号都填了吗？如果没填，是否同意申请手机号权限，用手机号来关联人员？
+4. 现在有没有客户在用 1.x，需要把数据迁移过来？如果没有，数据导入功能可以往后放。
+5. 服务器能主动访问外网吗？钉钉接口、模型接口、Stream 模式都需要出站连接。
+6. 沙箱镜像要预装哪些 Python 库？我会先扫描现有技能的依赖，列一个清单给你确认。
+
+你确认这些问题，或者对文档提出修改后，我就从 M1（PostgreSQL 数据层）开始写代码。
