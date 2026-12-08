@@ -303,20 +303,37 @@
   .more9 a{color:var(--text);cursor:pointer} .more9 i{font-style:normal;color:var(--mute);margin:0 2px}
   .more9{gap:4px}
   .k10{font-weight:600;color:var(--text);margin-right:2px}
+  /* 第十一版：导航图标（线性 + 淡色双色调，带状态） */
+  .rail11{gap:4px}
+  .rail11 .ri{width:58px;padding:8px 0 6px;gap:4px;color:#5D5873;transition:background .15s,color .15s}
+  .rail11 .ri:hover{background:#F1EFF7}
+  .icw11{position:relative;width:24px;height:24px;display:block}
+  .ic11{width:24px;height:24px;display:block}
+  .ic11 .du{fill:rgba(91,43,201,0)}
+  .rail11 .ri.on{background:var(--brand-soft);box-shadow:none;color:var(--brand)}
+  .rail11 .ri.on .ic11 .du{fill:rgba(91,43,201,.16)}
+  .rail11 .ri.on .ic11 .st{fill:var(--brand)}
+  .rail11 .ri:hover .ic11{transform:translateY(-1px)} .ic11{transition:transform .15s}
+  .rail11 .badge{top:-5px;right:-9px;background:#E5484D;line-height:15px;font-size:9.5px;padding:0 4px;box-shadow:0 0 0 2px var(--bg)}
+  .ring11{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#58C1CB,#4A89D1,#7232DF,transparent 70%);-webkit-mask:radial-gradient(circle,transparent 13.5px,#000 14px);mask:radial-gradient(circle,transparent 13.5px,#000 14px);animation:spin11 2.4s linear infinite}
+  @keyframes spin11{to{transform:rotate(360deg)}}
+  .new11{position:absolute;top:-2px;right:-4px;width:7px;height:7px;border-radius:50%;background:#58C1CB;box-shadow:0 0 0 2px var(--bg)}
+  .cnt11{font-size:12.5px;color:var(--sub);padding:8px 0 2px;border-top:1px solid var(--line)} .cnt11 b{color:var(--text);font-weight:600}
+  .tt10 .rf9{margin-left:auto}
 </style>
 </head>
 <body>
 
 <!-- ============ 屏 1（第六版）：能力不加标题；判断和交办用跨连接器的全量上下文；左侧有“判断” ============ -->
 <section class="screen" id="s1">
-  <nav class="rail">
+  <nav class="rail rail11">
     <div class="logo">cz</div>
-    <div class="ri on"><span class="ic"></span>首页</div>
-    <div class="ri"><span class="badge">4</span><span class="ic"></span>判断</div>
-    <div class="ri"><span class="ic"></span>交办</div>
-    <div class="ri"><span class="ic"></span>技能</div>
-    <div class="ri"><span class="ic"></span>应用</div>
-    <div class="ri"><span class="ic"></span>成果</div>
+    <div class="ri on"><span class="icw11"><svg class="ic11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle class="du" cx="12" cy="12" r="8.5"/><path d="M12 7.5l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" class="st"/></svg></span>首页</div>
+    <div class="ri "><span class="icw11"><svg class="ic11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M7 20h10"/><path d="M5 7h14"/><path class="du" d="M5 7l-2.5 5.5a2.6 2.6 0 005 0z"/><path class="du" d="M19 7l-2.5 5.5a2.6 2.6 0 005 0z"/></svg><span class="badge">4</span></span>判断</div>
+    <div class="ri "><span class="icw11"><svg class="ic11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M20.5 3.5L3.5 10.2l6.6 2.7 2.7 6.6z"/><path d="M20.5 3.5l-10.4 9.4"/></svg><span class="ring11"></span></span>交办</div>
+    <div class="ri "><span class="icw11"><svg class="ic11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L14.5 9.5"/><path class="du" d="M14.5 9.5l2-2 2 2-2 2z"/><path d="M18 3v2.4M19.2 4.2h-2.4M7 4v2M8 5H6M20 13v2M21 14h-2"/></svg></span>技能</div>
+    <div class="ri "><span class="icw11"><svg class="ic11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect class="du" x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect class="du" x="13" y="13" width="7" height="7" rx="3.5"/></svg></span>应用</div>
+    <div class="ri "><span class="icw11"><svg class="ic11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path class="du" d="M4 9.5l8-4.5 8 4.5-8 4.5z"/><path d="M4 14l8 4.5 8-4.5"/></svg><span class="new11"></span></span>成果</div>
     <div class="sp"></div>
     <div class="avatar">张</div>
   </nav>
@@ -324,8 +341,8 @@
   <main class="main">
     <div class="card plan7">
       <div class="ph9">
-        <div class="tt10"><h2>此刻</h2><span class="tip10">离月底还有 23 天，回款才过半，催款函可以先热热身了。</span></div>
-        <div class="sub9"><span class="spark7">AI</span><span><span class="n8">4 件事</span>需要你判断，与你有关的 <span class="n8">4 个流程</span>在进行，其中 1 个卡住了</span><span class="rf9"><i></i>08:15 商机雷达刚更新</span></div>
+        <div class="tt10"><h2>此刻</h2><span class="tip10">离月底还有 23 天，回款才过半，催款函可以先热热身了。</span><span class="rf9"><i></i>08:15 商机雷达刚更新</span></div>
+
       </div>
       <div class="dg8">
         <p class="new9">你负责的华东区客户里，<b>宁波某某制造中标了新产线扩建</b>，明年 3 月开工。它去年在我们这买了 ¥860,000 的设备，王经理已经 2 个月没拜访。<span class="sk8">商机雷达</span></p>
@@ -333,6 +350,7 @@
         <p>你发起的采购申请 PR-0456 卡在李四那里，<b>他休假到周四</b>，这张单 12-12 要下给供应商。<span class="sk8">金蝶与我有关的流程</span></p>
         <p>下午 2 点和华东某某公司开会，对方 ¥128,000 昨天已经到账。<span class="sk8">钉钉日程</span><span class="sk8">客户应收查询</span></p>
       </div>
+      <div class="cnt11">下面有 <b>4 件事</b>需要你判断，与你有关的 <b>4 个流程</b>在进行，其中 1 个卡住了。</div>
     </div>
 
     <div>
