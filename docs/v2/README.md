@@ -1,5 +1,7 @@
 # czon_agent 2.0 设计共识
 
+> **已迁移（2026-12-08 第 25 轮）：** 2.0 改到独立的私有仓库 `xi-pengfei/czon_agent2` 开发，这里不再更新。
+
 这是 2.0 唯一的设计依据，只保留已经达成共识的内容。
 - 讨论过程见 [../claude-replies.md](../claude-replies.md)。
 - 被取代的设计稿放在 [archive/](archive/)，只作历史参考。
