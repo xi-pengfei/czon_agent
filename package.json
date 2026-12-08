@@ -1,0 +1,12 @@
+{
+  "name": "czon-agent",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "db:migrate": "pnpm --filter @czon/db migrate"
+  }
+}

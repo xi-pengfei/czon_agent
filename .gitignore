@@ -66,3 +66,7 @@ certs/
 .upgrade-backups/
 
 .env*.local
+
+# 2.0（TypeScript）
+node_modules/
+.pg-test/
