@@ -9,7 +9,7 @@
 | [design-00-tech-stack.md](design-00-tech-stack.md) | 技术选型：TypeScript | 已确认 |
 | [design-01-architecture-identity.md](design-01-architecture-identity.md) | 底座架构（API / Worker / PostgreSQL / Redis / Docker 沙箱）、身份与组织、钉钉 | 草案第二版 |
 | [design-02-platform-capabilities.md](design-02-platform-capabilities.md) | 底座能力清单、模块化、连接器与渠道、创造者门户、审批、本地客户端 | 草案第二版 |
-| [design-03-ux.md](design-03-ux.md) | 交互设计：AI 原生门户、信息架构、设计稿 | 草案第二版 |
+| [design-03-ux.md](design-03-ux.md) | 交互设计：第一性原理推导、反方论证、二三阶影响、“今天”首页设计稿 | 草案第三版 |
 | [design-04-agent-runtime.md](design-04-agent-runtime.md) | 智能体运行时：借鉴什么、组织化改造 | 草案 |
 | [research-01-nocobase.md](research-01-nocobase.md) | NocoBase 3 调研 | 完成 |
 
@@ -41,13 +41,16 @@
 | 12-08 | 智能体运行时重新设计，借鉴 pi、DeepSeek Harness、Claude Code、Codex、WorkBuddy，只取适合组织化场景的部分 |
 | 12-08 | hollysys 借鉴设计，不照搬代码（它依赖 CodeBuddy SDK，且有客户特殊适配） |
 | 12-08 | 创造者门户由管理员给特定的人开通 |
-| 12-08 | 交互设计以使用者为先：技能和应用占视觉焦点，对话在右侧；创造、审核、管理放后台；待办按 AI 原生思路重构 |
+| 12-08 | 交互设计以使用者为先：对话在右侧；创造、审核、管理放后台；待办按 AI 原生思路重构 |
+| 12-08 | 首页重心是“需要你”和“进行中”，不是技能和应用的罗列；能力随叫随到但不抢焦点（替代了“能力占视觉焦点”的第二版） |
 
 ## 待确认
 
 | 问题 | 在哪里 |
 |---|---|
-| AI 原生门户的设计稿 | design-03 |
+| “今天”首页的六个问题：主要使用者、AI 主动程度、每天“需要你”的数量、员工主要待在哪里、责任归属、精确任务是否自动选技能 | design-03 第 6 节 |
+| 统一的“待人处理事项”模型在 M2 一起设计 | design-03 第 4 节 |
+| 定时和主动建议是否提前做最小版本 | design-03 第 4 节 |
 | 智能体运行时的借鉴取舍 | design-04 |
 
 ## 后期规划（不在本期，但不能忘）

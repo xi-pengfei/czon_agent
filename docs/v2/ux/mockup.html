@@ -142,13 +142,121 @@
   .ib .t{font-weight:600;font-size:12.8px}
   .ib .s{font-size:11.5px;color:var(--sub)}
   .detail{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .today-h{display:flex;align-items:baseline;gap:12px}
+  .today-h h1{font-size:22px;font-weight:650}
+  .today-h .date{color:var(--mute);font-size:13px}
+  .briefbox{display:flex;gap:10px;align-items:flex-start;background:linear-gradient(135deg,#f3f4ff,#fbf4ff);border:1px solid #e4e6fb;border-radius:14px;padding:12px 14px;color:#384056;font-size:13.2px}
+  .briefbox .spark{flex:none;width:22px;height:22px;font-size:11px;border-radius:7px;background:linear-gradient(135deg,#6f7bff,#b06bff);color:#fff;display:flex;align-items:center;justify-content:center}
+  .need{display:flex;flex-direction:column;gap:10px}
+  .nc{padding:13px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+  .nc .l{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .nc .t{font-size:14px;font-weight:620}
+  .nc .ev{font-size:12px;color:var(--sub)}
+  .nc .acts{justify-content:flex-end}
+  .nc.q .ans{display:flex;gap:8px;align-items:center}
+  .nc.q .in{flex:1;border:1px solid var(--line);border-radius:9px;padding:5px 10px;color:var(--mute);font-size:12.5px;min-width:260px}
+  .group{padding:10px 16px;display:flex;align-items:center;gap:10px;color:var(--sub);font-size:12.8px;border-style:dashed}
+  .lower{display:grid;grid-template-columns:1.15fr 1fr;gap:14px}
+  .prop{padding:11px 14px;display:flex;flex-direction:column;gap:6px}
+  .prop .t{font-weight:600}
+  .prop .why{font-size:12px;color:var(--sub)}
+  .tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:12px}
+  .tool{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 10px 4px 5px;color:var(--text);font-size:12px}
+  .tool i{width:20px;height:20px;border-radius:6px;display:inline-block}
+  .ok-line{padding:9px 14px;color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
   .note{position:fixed;left:90px;bottom:10px;font-size:11px;color:#a0a7b8}
 </style>
 </head>
 <body>
 
-<!-- ============ 屏 1：首页 ============ -->
+<!-- ============ 屏 1（第三版）：今天 ============ -->
 <section class="screen" id="s1">
+  <nav class="rail">
+    <div class="logo">cz</div>
+    <div class="ri on"><span class="ic"></span>今天</div>
+    <div class="ri"><span class="badge">3</span><span class="ic"></span>需要我</div>
+    <div class="ri"><span class="ic"></span>交办</div>
+    <div class="ri"><span class="ic"></span>成果</div>
+    <div class="ri"><span class="ic"></span>能力</div>
+    <div class="sp"></div>
+    <div class="avatar">张</div>
+  </nav>
+  <main class="main">
+    <div class="today-h"><h1>早上好，张三</h1><span class="date">12 月 8 日 周二</span></div>
+    <div class="briefbox"><span class="spark">AI</span><span>昨晚替你完成了「应收日报」，已发到钉钉。今天<b>有 3 件事需要你</b>，大约 4 分钟能处理完；<b>4 项工作</b>在进行，其中 1 项发现异常。月底快到了，我准备了两件可以先做的事。</span></div>
+
+    <div>
+      <div class="sec-h"><h2>需要你</h2><span class="cnt">3</span><span class="more">按紧急程度排序 · 全部 →</span></div>
+      <div class="need">
+        <div class="card nc">
+          <div class="l"><div class="tag"><span class="pill p-warn">写入确认</span>金蝶 · 来自「12 月华东区应收汇总」· 10 分钟前</div>
+            <div class="t">新建收款单：华东某某公司 ¥128,000.00</div>
+            <div class="ai"><span class="spark">AI</span><span>依据：12-07 银行流水同名同金额到账，摘要“12 月货款”，对应 AR-2612-0031 的一半。</span></div></div>
+          <div class="acts"><span class="btn pri">确认执行</span><span class="btn">不执行</span></div>
+        </div>
+        <div class="card nc">
+          <div class="l"><div class="tag"><span class="pill p-acc">审批 · 第 1 / 2 级</span>李四（财务部）· 2 小时前</div>
+            <div class="t">发布「客户应收查询 v1.2」到财务部</div>
+            <div class="ai"><span class="spark">AI</span><span>检查全部通过。新版输出增加了客户电话，对账一般用不到，建议通过时请他下个版本去掉。</span></div></div>
+          <div class="acts"><span class="btn pri">通过</span><span class="btn danger">驳回</span><span class="btn ghost">细看</span></div>
+        </div>
+        <div class="card nc q">
+          <div class="l"><div class="tag"><span class="pill p-ok">助手在问你</span>「客户拜访纪要整理」· 昨天</div>
+            <div class="t">这次拜访宁波某某制造是哪一天？</div>
+            <div class="ans"><span class="in">直接回答，比如“12 月 5 日”</span><span class="btn">12 月 5 日</span><span class="btn">12 月 6 日</span></div></div>
+          <div class="acts"><span class="btn ghost">稍后</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lower">
+      <div>
+        <div class="sec-h"><h2>进行中</h2><span class="more">交办 →</span></div>
+        <div class="card">
+          <div class="row2"><span class="dot" style="background:var(--red)"></span><div><div class="nm">供应商对账 · 每周一</div><div class="st" style="color:var(--red)">发现 2 处差异，合计 ¥6,420，需要你看一下</div></div><span class="r">查看</span></div>
+          <div class="row2"><span class="dot" style="background:var(--accent)"></span><div><div class="nm">12 月华东区应收汇总</div><div class="st">第 3 / 5 步 · 等你确认上面的收款单</div><div class="bar"><i style="width:60%"></i></div></div><span class="r">查看</span></div>
+          <div class="ok-line">另外 2 项正常进行中，预计中午前完成 ▸</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h"><h2>AI 建议先做</h2></div>
+        <div class="need">
+          <div class="card prop"><div class="t">生成 12 月应收对账报告</div><div class="why">上月 28 日你做过同样的报告。用「客户应收查询」，约 3 分钟。</div><div class="acts"><span class="btn pri">交给 AI</span><span class="btn">不用</span></div></div>
+          <div class="card prop"><div class="t">给 3 家逾期超 30 天的客户起草催款函</div><div class="why">金蝶里新出现 3 家逾期，合计 ¥410,000。只起草，不会发出。</div><div class="acts"><span class="btn pri">交给 AI</span><span class="btn">不用</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tools-row">常用：
+      <span class="tool"><i style="background:#e07a3f"></i>差旅标准计算器</span>
+      <span class="tool"><i style="background:#b05bd6"></i>销售看板</span>
+      <span class="tool"><i style="background:#7a8296"></i>库存查询</span>
+      <span class="tool"><i style="background:#4f5bd5"></i>客户应收查询</span>
+      <span class="tool"><i style="background:#1f9d6b"></i>合同摘要</span>
+      <span style="color:var(--accent)">全部能力 →</span>
+    </div>
+  </main>
+
+  <aside class="asst">
+    <div class="ah"><div class="face">AI</div><div class="ttl">助手</div><span class="ctx">当前：今天</span></div>
+    <div class="msgs">
+      <div class="m a">有什么要交给我的？说结果就行，我来决定用哪个技能和系统。
+        <div class="sugs"><span class="sug">华东区这个月回款怎么样</span><span class="sug">整理昨天的会议纪要</span></div></div>
+      <div class="m u">帮我看看华东区这个月回款情况</div>
+      <div class="m a"><div class="meta">我用了：客户应收查询 · 金蝶（只读）· 8 秒 · <span style="color:var(--accent)">换一个</span></div>
+        截至今天，华东区 12 月应收 <b>¥3,420,000</b>，已回款 <b>¥1,960,000</b>（57%）。逾期超过 30 天的有 3 家，合计 ¥410,000。
+        <div class="file"><span class="x">XLS</span><div><div style="font-weight:600">华东区12月回款.xlsx</div><div style="font-size:11px;color:var(--mute)">23 行 · 点击在中间预览</div></div></div>
+        <div class="sugs"><span class="sug">给这 3 家起草催款函</span><span class="sug">每周一自动发我一份</span></div></div>
+    </div>
+    <div class="composer">
+      <div class="ph">交给 AI 一件事，说你要的结果…</div>
+      <div class="tools"><span class="chip">附件</span><span class="chip">指定技能</span><span class="send">↑</span></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ 屏 1（第二版，已被替代）：能力优先的首页 ============ -->
+<section class="screen" id="s1v2">
   <nav class="rail">
     <div class="logo">cz</div>
     <div class="ri on"><span class="ic"></span>首页</div>
@@ -234,17 +342,17 @@
 <section class="screen" id="s2">
   <nav class="rail">
     <div class="logo">cz</div>
-    <div class="ri on"><span class="ic"></span>首页</div>
+    <div class="ri on"><span class="ic"></span>今天</div>
     <div class="ri"><span class="badge">3</span><span class="ic"></span>需要我</div>
-    <div class="ri"><span class="ic"></span>技能</div>
-    <div class="ri"><span class="ic"></span>应用</div>
+    <div class="ri"><span class="ic"></span>交办</div>
     <div class="ri"><span class="ic"></span>成果</div>
+    <div class="ri"><span class="ic"></span>能力</div>
     <div class="sp"></div>
     <div class="avatar">张</div>
   </nav>
   <main class="main">
     <div>
-      <div class="crumb">首页 / 交办中</div>
+      <div class="crumb">今天 / 进行中</div>
       <div class="h2line"><h1>12 月华东区应收汇总</h1><span class="pill p-acc">进行中 · 第 3 / 5 步</span></div>
     </div>
     <div class="two">
@@ -299,11 +407,11 @@
 <section class="screen" id="s3">
   <nav class="rail">
     <div class="logo">cz</div>
-    <div class="ri"><span class="ic"></span>首页</div>
+    <div class="ri"><span class="ic"></span>今天</div>
     <div class="ri on"><span class="badge">3</span><span class="ic"></span>需要我</div>
-    <div class="ri"><span class="ic"></span>技能</div>
-    <div class="ri"><span class="ic"></span>应用</div>
+    <div class="ri"><span class="ic"></span>交办</div>
     <div class="ri"><span class="ic"></span>成果</div>
+    <div class="ri"><span class="ic"></span>能力</div>
     <div class="sp"></div>
     <div class="avatar">张</div>
   </nav>
