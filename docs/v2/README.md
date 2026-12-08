@@ -6,10 +6,11 @@
 
 | 文档 | 内容 | 状态 |
 |---|---|---|
-| [design-00-tech-stack.md](design-00-tech-stack.md) | 技术选型：TypeScript 还是 Python | 建议，待确认 |
+| [design-00-tech-stack.md](design-00-tech-stack.md) | 技术选型：TypeScript | 已确认 |
 | [design-01-architecture-identity.md](design-01-architecture-identity.md) | 底座架构（API / Worker / PostgreSQL / Redis / Docker 沙箱）、身份与组织、钉钉 | 草案第二版 |
 | [design-02-platform-capabilities.md](design-02-platform-capabilities.md) | 底座能力清单、模块化、连接器与渠道、创造者门户、审批、本地客户端 | 草案第二版 |
-| [design-03-ux.md](design-03-ux.md) | 交互设计：信息架构、核心页面和流程 | 草案 |
+| [design-03-ux.md](design-03-ux.md) | 交互设计：AI 原生门户、信息架构、设计稿 | 草案第二版 |
+| [design-04-agent-runtime.md](design-04-agent-runtime.md) | 智能体运行时：借鉴什么、组织化改造 | 草案 |
 | [research-01-nocobase.md](research-01-nocobase.md) | NocoBase 3 调研 | 完成 |
 
 ## 已确认的决定
@@ -33,16 +34,21 @@
 | 12-08 | 创造者门户：普通用户用自然语言做技能和轻量 Web 应用；也接受第三方智能体按规范提交；统一审核、发布、修改、下架 |
 | 12-08 | Web 应用只做轻量小应用；完整业务系统交给 NocoBase 这类底座 |
 | 12-08 | 第一期不开放第三方代码插件，扩展通过技能、连接器、Web 应用；开放插件列入后期规划 |
-| 12-08 | 审批只服务于平台内部（技能、应用的发布）；第一期只做通过、驳回（带意见）、撤回；不做条件分支，业务审批交给业务系统底座 |
+| 12-08 | 审批服务于平台内部（第一期用于技能、应用发布）；**多级审批保留，级数和每级审批人按需配置**；只按发布范围选模板，不做任意条件分支，业务审批交给业务系统底座 |
 | 12-08 | 连接器要能连客户的数据库 |
 | 12-08 | 桌面客户端放到后期；客户端要做“笨”，避免更新碎片化 |
+| 12-08 | **平台统一用 TypeScript**（API、Worker、前端、手机端、应用 SDK、命令行）；Python 只在沙箱里 |
+| 12-08 | 智能体运行时重新设计，借鉴 pi、DeepSeek Harness、Claude Code、Codex、WorkBuddy，只取适合组织化场景的部分 |
+| 12-08 | hollysys 借鉴设计，不照搬代码（它依赖 CodeBuddy SDK，且有客户特殊适配） |
+| 12-08 | 创造者门户由管理员给特定的人开通 |
+| 12-08 | 交互设计以使用者为先：技能和应用占视觉焦点，对话在右侧；创造、审核、管理放后台；待办按 AI 原生思路重构 |
 
 ## 待确认
 
 | 问题 | 在哪里 |
 |---|---|
-| 后端语言：TypeScript 还是 Python | design-00 |
-| 交互设计的信息架构和核心流程 | design-03 |
+| AI 原生门户的设计稿 | design-03 |
+| 智能体运行时的借鉴取舍 | design-04 |
 
 ## 后期规划（不在本期，但不能忘）
 

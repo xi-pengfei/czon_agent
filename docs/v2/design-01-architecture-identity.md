@@ -3,7 +3,7 @@
 - 状态：草案第二版（已按 2026-12-08 的确认意见修订，见第 10 节）
 - 分支：`czon_agent2`
 - 日期：2026-12-08
-- 技术栈：后端语言待定，以 [design-00-tech-stack.md](design-00-tech-stack.md) 的结论为准。本文的代码示例和目录结构暂按 Python 写，确认后统一修改。
+- 技术栈：TypeScript（已确认，见 [design-00-tech-stack.md](design-00-tech-stack.md)）。Python 只用于沙箱。
 - 文档索引和已确认的决定：[README.md](README.md)
 - 范围：第0层（底座）和第1层（身份与组织）。授权、连接器、知识库、Token 预算、技能和应用发布、桌面客户端、定时与自进化，后续各写一份设计。
 
@@ -44,7 +44,7 @@
                     └──────────┬──────────┘
                                │
                     ┌──────────▼──────────┐
-                    │ API（FastAPI，N 个进程）│  登录、管理后台、提交任务、推送实时事件
+                    │ API（NestJS，N 个进程） │  登录、管理后台、提交任务、推送实时事件
                     └───┬──────────────┬──┘
                         │              │
               ┌─────────▼───┐    ┌─────▼──────┐
@@ -66,7 +66,7 @@
     共享目录 /srv/czon/data：上传附件、会话成果、技能包（API、Worker 共同挂载）
 ```
 
-**部署方式：** 一个 `deploy/compose.yaml` 启动 nginx、api、worker、postgres、redis 五个服务；沙箱容器由 Worker 按需创建，不写在 compose 里。所有服务用同一个应用镜像，按启动命令区分角色（`python main.py api` / `python main.py worker`）。沙箱用单独的镜像 `czon-sandbox`。
+**部署方式：** 一个 `deploy/compose.yaml` 启动 nginx、api、worker、postgres、redis 五个服务；沙箱容器由 Worker 按需创建，不写在 compose 里。API 和 Worker 是同一个代码仓库里的两个应用（`apps/api`、`apps/worker`），打成同一个镜像，按启动命令区分角色。沙箱用单独的镜像 `czon-sandbox`（Python）。
 
 **和 1.x 的区别：** 1.x 是一个进程包办一切（`.runs.lock` 文件锁防止多开，线程池执行）。2.0 拆成 API 和 Worker，靠数据库租约协调，可以开多个。
 
@@ -80,7 +80,7 @@
 | **内网 + 受控出站**（只允许访问白名单地址） | 私有模型或白名单内的云模型 | 以上全部，加钉钉、企业微信、飞书 | 钉钉等需要把它们的接口地址加入出站白名单 |
 | **可访问互联网** | 任意 | 任意 | — |
 
-- **离线安装：** 提供离线安装包：所有 Docker 镜像（应用、沙箱、PostgreSQL、Redis、Nginx）导出为文件，前端已构建好，Python 依赖打包在镜像里。安装过程不下载任何东西。
+- **离线安装：** 提供离线安装包：所有 Docker 镜像（应用、沙箱、PostgreSQL、Redis、Nginx）导出为文件，前端已构建好，Node.js 和 Python 依赖都打包在镜像里。安装过程不下载任何东西。
 - **不连外网的默认值：** 不调用任何外部统计、更新检查或在线字体。外部服务（钉钉、云模型、语音服务）都要管理员主动配置才会连接。
 - **钉钉的 Stream 模式和外网的关系：** 钉钉是互联网上的服务，所以只要用钉钉，服务器就必须能连到钉钉。区别在于连接方向：
   - **回调模式：** 钉钉主动访问我们的服务器推送事件。服务器要有公网地址，并对互联网开放端口。
@@ -125,14 +125,15 @@
 
 定义一个运行器接口，Worker 只依赖这个接口：
 
-```python
-class Runner(Protocol):
-    def run(self, task: RunContext, tools: ToolGateway, events: EventSink, stop: StopSignal) -> RunResult: ...
+```ts
+interface Runner {
+  run(task: RunContext, tools: ToolGateway, events: EventSink, signal: AbortSignal): Promise<RunResult>;
+}
 ```
 
 - `RunContext`：用户身份、会话历史、附件、选中的模型和技能。
 - `ToolGateway`：统一的工具调用入口。所有工具调用都经过它，在这里做权限校验、确认、审计，再分发到沙箱、连接器或客户端。
-- 第一版只有一个实现 `NativeRunner`，即 1.x 的 `core/agent.py` 改造而来。
+- 第一版只有一个实现 `NativeRunner`，用 TypeScript 重写，参考 1.x 的 `core/agent.py`，并借鉴 Claude Code、Codex、pi、DeepSeek Harness 等的设计（见 [design-04-agent-runtime.md](design-04-agent-runtime.md)）。
 
 ### 3.4 实时事件与停止
 
@@ -173,7 +174,7 @@ class Runner(Protocol):
 
 不预装 LibreOffice（镜像会增大约 1 GB），需要格式转换时再评估。新增库走镜像版本发布，不允许任务临时 `pip install`。
 
-**发现的一个问题：** `enterprise-skill-creator` 的校验脚本 `scripts/validate_skill.py` 直接 `import` 了平台代码（`core.skills`）。沙箱里看不到平台代码，这个技能会失败。处理办法：把技能校验做成平台提供的工具（Worker 执行），技能脚本改为调用这个工具，不再引用平台代码。
+**发现的一个问题：** `enterprise-skill-creator` 的校验脚本 `scripts/validate_skill.py` 直接 `import` 了平台代码（`core.skills`）。沙箱里看不到平台代码，这个技能会失败。处理办法：`enterprise-skill-creator` 升级为创造者门户（见 design-02 第 5 节），技能校验成为发布流水线里的“自动检查”，由平台代码执行，不在沙箱里引用平台代码。
 
 ### 4.2 现有技能怎么办（过渡期）
 
@@ -203,7 +204,7 @@ Worker 要操作 Docker，相当于拥有宿主机的高权限。这是整个系
 
 ### 5.1 技术选择
 
-- PostgreSQL 17，驱动 psycopg 3 + 连接池。
+- PostgreSQL 17，驱动 `pg` + 连接池，用 Kysely 写类型安全的 SQL。
 - 迁移：仓库里的编号 SQL 文件（`db/migrations/001_init.sql`…）+ 一个小的迁移执行器，启动前执行。不引入 ORM，保持和 1.x 一样直接写 SQL。
 - 时间统一用 `timestamptz`，主键用 UUID（便于多来源合并和以后拆库）。
 - 敏感数据（模型密钥、钉钉应用密钥、连接器凭据）沿用 1.x 的应用层加密：主密钥文件在数据库外，单独备份。以后可以换成 KMS。
@@ -331,31 +332,33 @@ SSO 登录时：
 
 平台核心只认识两个接口：
 
-```python
-class LoginProvider(Protocol):
-    """一种登录方式。"""
-    kind: str                                     # dingtalk / wecom / feishu / oidc / cas / ldap / saml …
-    def start(self, request) -> LoginStart: ...   # 跳转地址或表单（LDAP 是账号密码表单）
-    def finish(self, request) -> ExternalIdentity: ...
+```ts
+/** 一种登录方式 */
+interface LoginProvider {
+  kind: string;                                    // dingtalk / wecom / feishu / oidc / cas / oa-ticket / ldap …
+  start(req: LoginRequest): Promise<LoginStart>;   // 跳转地址或表单（LDAP 是账号密码表单）
+  finish(req: LoginRequest): Promise<ExternalIdentity>;
+}
 
-@dataclass
-class ExternalIdentity:
-    provider: str          # 登录方式实例 ID
-    tenant: str            # 钉钉 corpId、企业微信 corpid、OIDC issuer …
-    subject: str           # 该登录方式里的唯一用户 ID
-    source_external_id: str | None   # 能直接对上组织来源时填（如钉钉 userId）
-    attributes: dict       # 用于跨来源关联：mobile、employee_no、email、name
+interface ExternalIdentity {
+  provider: string;            // 登录方式实例 ID
+  tenant: string;              // 钉钉 corpId、企业微信 corpid、OIDC issuer …
+  subject: string;             // 该登录方式里的唯一用户 ID
+  sourceExternalId?: string;   // 能直接对上组织来源时填（如钉钉 userId）
+  attributes: { mobile?: string; employeeNo?: string; email?: string; name?: string };
+}
 
-class OrgSourceConnector(Protocol):
-    """一种组织来源。"""
-    kind: str                                     # dingtalk / wecom / feishu / ldap / api_pull …
-    def full_sync(self) -> Iterator[OrgRecord]: ...          # 部门和人员
-    def watch(self, on_change) -> None: ...                  # 可选：事件增量
+/** 一种组织来源 */
+interface OrgSourceConnector {
+  kind: string;                                    // dingtalk / wecom / feishu / ldap / api-pull / db-pull …
+  fullSync(): AsyncIterable<OrgRecord>;            // 部门和人员
+  watch?(onChange: (e: OrgChange) => void): Promise<void>;   // 可选：事件增量
+}
 ```
 
 - 核心代码（第 6.4 节的匹配、第 7.3 节的同步流程、停用处理、审计）只依赖这两个接口。
 - **一个平台可以同时启用多个登录方式**（比如钉钉 + 本地密码 + 内部 OA），登录页按启用情况显示按钮。
-- 同一家公司的钉钉，通常既是登录方式又是组织来源，所以 `dingtalk.py` 同时实现两个接口；内部 OA 可能只提供登录，组织来自 API 推送。
+- 同一家公司的钉钉，通常既是登录方式又是组织来源，所以 `dingtalk.ts` 同时实现两个接口；内部 OA 可能只提供登录，组织来自 API 推送。
 - 每个适配器的配置项（应用 ID、密钥、地址、字段映射）用一份配置说明来声明，后台按它自动生成配置表单，不用为每个适配器单独写页面。
 
 **适配器规划：**
@@ -448,38 +451,34 @@ POST /api/v2/org-sources/{source_id}/full-sync     声明一次全量推送结�
 
 ## 9. 代码结构
 
-在现有目录上扩展，不推倒重来：
+整体仓库结构见 design-00 第 4 节（pnpm 工作区）。本文涉及的部分：
 
 ```
 czon_agent/
-├── main.py                     # 新增子命令：api、worker、migrate
-├── core/
-│   ├── agent.py                # 改造成 NativeRunner
-│   ├── db/                     # 新增：连接池、迁移执行器
-│   │   └── migrations/         # 001_init.sql …
-│   ├── runtime/                # 新增：任务队列与租约、Worker 主循环、事件、停止
-│   │   ├── queue.py
-│   │   ├── worker.py
-│   │   ├── events.py
-│   │   ├── runner.py           # Runner 接口、ToolGateway
-│   │   └── sandbox.py          # Docker 沙箱
-│   ├── identity/               # 新增：账号、登录身份、组织模型、同步
-│   │   ├── store.py
-│   │   ├── matching.py         # 账号与人员匹配规则（6.4）
-│   │   ├── sync.py             # 通用同步流程、标记不活跃
-│   │   └── providers/          # 适配器，核心代码不引用具体适配器
-│   │       ├── base.py         # LoginProvider、OrgSourceConnector 接口（6.6）
-│   │       ├── local.py        # 本地密码
-│   │       ├── manual.py
-│   │       ├── api_push.py
-│   │       └── dingtalk.py     # 登录、全量同步、Stream 增量
-│   └── …                       # skills.py、llm.py、tools.py 等逐步迁移
-├── adapters/server.py          # 拆分为按领域的路由文件
-├── deploy/
-│   ├── compose.yaml            # nginx、api、worker、postgres、redis
-│   ├── nginx.conf
-│   └── sandbox/Dockerfile      # czon-sandbox 镜像
-└── tests/                      # 集成测试用临时 PostgreSQL 和 Redis 容器
+├── apps/
+│   ├── api/src/modules/
+│   │   └── identity/                 # 账号、登录身份、组织模型、同步
+│   │       ├── identity.module.ts
+│   │       ├── matching.ts           # 账号与人员匹配规则（6.4）
+│   │       ├── sync.ts               # 通用同步流程、标记不活跃
+│   │       └── providers/            # 适配器，核心代码不引用具体适配器
+│   │           ├── types.ts          # LoginProvider、OrgSourceConnector 接口（6.6）
+│   │           ├── local.ts          # 本地密码
+│   │           ├── manual.ts
+│   │           ├── api-push.ts
+│   │           └── dingtalk.ts       # 登录、全量同步、Stream 增量
+│   └── worker/src/
+│       ├── queue.ts                  # 任务领取与租约
+│       ├── worker.ts                 # Worker 主循环
+│       ├── events.ts                 # 事件写库 + Redis 转发
+│       ├── runner/                   # Runner 接口、NativeRunner、ToolGateway（见 design-04）
+│       └── sandbox.ts                # Docker 沙箱
+├── packages/shared/                  # zod 数据结构、接口类型
+├── db/migrations/                    # 001_init.sql …
+├── sandbox/Dockerfile                # czon-sandbox 镜像（Python）
+└── deploy/
+    ├── compose.yaml                  # nginx、api、worker、postgres、redis
+    └── nginx.conf
 ```
 
 ---
@@ -509,7 +508,7 @@ czon_agent/
 | M2 API 与 Worker 拆分 | 任务表 + 租约、Worker 主循环、事件写库 + Redis 转发、SSE、停止、失联标记 | 两个 Worker 同时运行；同一请求重复提交只执行一次；杀掉 Worker 后任务变 `interrupted`；断线重连事件不丢 |
 | M3 Docker 沙箱 | `czon-sandbox` 镜像，bash/read/write 进沙箱，资源限制，过渡期技能的凭据与网络声明 | 沙箱里读不到 `.env`、数据库、其他会话文件；无网络；超内存被杀不影响其他任务；现有三个技能能正常运行 |
 | M4 组织模型与扩展接口 | 第 6.6 节的两个接口、本地密码、手工来源、`api_push` 来源、后台组织页面改造（来源标识、同步数据只读、按配置说明生成的适配器表单） | 推送部门和人员、全量结束后标记不活跃；手工与同步数据并存；手机号按哈希关联；人员停用后会话失效、运行中任务停止 |
-| M5 钉钉适配器 | 网页登录、工作台免登、全量同步、Stream 增量、夜间对账 | 在测试钉钉企业里：扫码登录自动开户；新增、修改、离职人员在约 1 分钟内同步；钉钉代码全部在 `providers/dingtalk.py`，核心代码里搜不到钉钉 |
+| M5 钉钉适配器 | 网页登录、工作台免登、全量同步、Stream 增量、夜间对账 | 在测试钉钉企业里：扫码登录自动开户；新增、修改、离职人员在约 1 分钟内同步；钉钉代码全部在 `providers/dingtalk.ts`，核心代码里搜不到钉钉 |
 | M6 单机部署与离线安装 | compose 一键部署、Nginx HTTPS、备份与恢复脚本（数据库 + 共享目录 + 主密钥）、离线安装包 | 在一台断网的服务器上，用离线包部署成功，接私有模型完成一次对话；从备份恢复后数据和文件一致 |
 
 M1～M3 是底座，M4～M5 是身份。M3 完成后就可以和第2层（统一授权）并行设计。
