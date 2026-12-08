@@ -253,12 +253,113 @@
   .p-dd{background:#EEF4FB;color:#2F6CB3}
   .more5{font-size:12.5px;color:var(--sub);padding:8px 4px}
   #s1 .dc{gap:6px;padding:12px 15px}
+  /* 第六版：全量上下文的依据、来源标签、交办里的行动 */
+  #s1 .main{overflow:auto}
+  .ai6{border:1px solid var(--line);background:#FAF9FD;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:#3a3550}
+  .ai6 .ln{display:flex;gap:8px;align-items:flex-start} .ai6 .ln b{font-weight:600;color:var(--text)}
+  .ai6 .spark{flex:none;width:18px;height:18px;border-radius:6px;background:var(--ai);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+  .ai6 .rk{padding-left:26px;color:#8a5a00}
+  .srcs{display:flex;gap:6px;flex-wrap:wrap;padding-left:26px}
+  .srcs .s{font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 6px}
+  .p-op{background:#EAF7F8;color:#2E7F87}
+  .row6{display:grid;grid-template-columns:14px 1fr;gap:10px;padding:11px 14px;border-top:1px solid var(--line)}
+  .row6:first-child{border-top:none} .row6 .dot{margin-top:5px}
+  .row6 .nm{font-weight:600} .row6 .st{color:var(--sub);font-size:12px;margin-top:2px} .row6 .st b{color:var(--text);font-weight:600}
+  .row6 .bar{margin-top:6px;width:70%}
+  .acts6{display:flex;gap:8px;margin-top:7px} .btn.sm{padding:3px 10px;font-size:12px}
 </style>
 </head>
 <body>
 
-<!-- ============ 屏 1（第五版）：回到第一版，能力在焦点位置；下面的“需要你判断 / 交办中”由技能从金蝶、钉钉等系统抓取 ============ -->
+<!-- ============ 屏 1（第六版）：能力不加标题；判断和交办用跨连接器的全量上下文；左侧有“判断” ============ -->
 <section class="screen" id="s1">
+  <nav class="rail">
+    <div class="logo">cz</div>
+    <div class="ri on"><span class="ic"></span>首页</div>
+    <div class="ri"><span class="badge">5</span><span class="ic"></span>判断</div>
+    <div class="ri"><span class="ic"></span>交办</div>
+    <div class="ri"><span class="ic"></span>技能</div>
+    <div class="ri"><span class="ic"></span>应用</div>
+    <div class="ri"><span class="ic"></span>成果</div>
+    <div class="sp"></div>
+    <div class="avatar">张</div>
+  </nav>
+
+  <main class="main">
+    <div class="hello">
+      <h1>早上好，张三</h1>
+      <div class="brief"><b>5 件事需要你判断</b>，其中 1 个付款有风险提示；昨晚为你的客户找到 <b>2 条商机</b>；你发起的 1 个流程卡住了，审批人在休假。</div>
+    </div>
+
+    <div class="caps">
+      <div class="card cap"><div class="top"><div class="cic" style="background:#5B2BC9">应</div><div><div class="nm">客户应收查询</div><div class="kind">技能 · 金蝶</div></div></div><div class="ds">按客户查本月应收和回款，生成 Excel</div><div class="try">试试：查华东某某公司本月应收</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#4A89D1">看</div><div><div class="nm">销售看板</div><div class="kind">应用 · 金蝶</div></div></div><div class="ds">本月各区域签约、回款、逾期一览</div><div class="try">打开应用</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#58C1CB">合</div><div><div class="nm">合同摘要</div><div class="kind">技能 · 知识库</div></div></div><div class="ds">上传合同，提取金额、期限、违约条款</div><div class="try">试试：总结这份合同的付款条件</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#A066CB">差</div><div><div class="nm">差旅标准计算器</div><div class="kind">应用</div></div></div><div class="ds">选城市和天数，算出可报销标准</div><div class="try">打开应用</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#7A8296">对</div><div><div class="nm">供应商对账</div><div class="kind">技能 · 金蝶</div></div></div><div class="ds">自动比对应付和发票，列出差异</div><div class="try">试试：对一下上周的供应商账</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#5B53D9">商</div><div><div class="nm">商机雷达</div><div class="kind">技能 · 网络</div></div></div><div class="ds">每晚为你负责的客户找招标、扩产、人事变动</div><div class="try">试试：看看宁波这几家最近有什么动静</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#3A9AA4">周</div><div><div class="nm">周报生成</div><div class="kind">技能 · 钉钉</div></div></div><div class="ds">汇总本周任务和成果，生成周报</div><div class="try">试试：帮我写本周周报</div></div>
+      <div class="card cap"><div class="top"><div class="cic" style="background:#9C97AE">库</div><div><div class="nm">库存查询</div><div class="kind">应用 · 金蝶</div></div></div><div class="ds">按物料、仓库查实时库存</div><div class="try">打开应用</div></div>
+    </div>
+
+    <div class="bottom">
+      <div>
+        <div class="sec-h"><h2>需要你判断</h2><span class="cnt">5</span><span class="more">全部 →</span></div>
+        <div class="stack">
+          <div class="card dc">
+            <div class="tag"><span class="pill p-warn">付款申请</span>金蝶 · 第 2 / 3 级 · 采购部王五发起 · 40 分钟前</div>
+            <div class="t">FK-1203：某某机电 ¥120,000.00</div>
+            <div class="ai6">
+              <div class="ln"><span class="spark">AI</span><span><b>建议通过，并按时付。</b>合同第 2 期款，发票已到，部门预算还剩 ¥186,000。</span></div>
+              <div class="ln rk">近一年我们对它付款平均晚 9 天，它上月起对账期内付款的客户优先排产。我们 1 月有一批急单要它供货。</div>
+              <div class="srcs"><span class="s">金蝶 · 付款记录</span><span class="s">钉钉 · 采购群</span><span class="s">网络 · 它的官网公告</span></div>
+            </div>
+            <div class="acts"><span class="btn pri">通过</span><span class="btn">驳回</span><span class="btn ghost">看全部依据</span></div>
+          </div>
+          <div class="card dc">
+            <div class="tag"><span class="pill p-op">商机</span>商机雷达 · 昨晚 02:10 · 你负责的华东区客户</div>
+            <div class="t">宁波某某制造中标新产线扩建，预计明年 3 月开工</div>
+            <div class="ai6">
+              <div class="ln"><span class="spark">AI</span><span>它去年在我们这买了 ¥860,000 的设备；对接人王经理 2 个月没拜访了。建议这周约一次。</span></div>
+              <div class="srcs"><span class="s">网络 · 招标公告</span><span class="s">金蝶 · 销售记录</span><span class="s">钉钉 · 拜访日志</span></div>
+            </div>
+            <div class="acts"><span class="btn pri">起草拜访邀约</span><span class="btn">不跟进</span><span class="btn ghost">还有 1 条商机</span></div>
+          </div>
+          <div class="more5">还有 3 件：钉钉出差申请 1、金蝶费用报销 1、交办里的写入确认 1 ▾</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h"><h2>交办中</h2><span class="more">全部 →</span></div>
+        <div class="card">
+          <div class="row6"><span class="dot" style="background:var(--red)"></span><div><div class="nm">采购申请 PR-0456 · 你发起 · 金蝶</div><div class="st">卡在财务部李四 2 天。<b>钉钉日历显示他休假到周四</b>，这张单 12-12 要下给供应商。</div><div class="acts6"><span class="btn pri sm">转给代理人陈会计</span><span class="btn sm">先等等</span></div></div></div>
+          <div class="row6"><span class="dot" style="background:var(--brand)"></span><div><div class="nm">报销单 BX-0912 · 你提交的 · 钉钉</div><div class="st">财务已批。按过去 20 单，<b>预计明天到账</b>。</div></div></div>
+          <div class="row6"><span class="dot" style="background:var(--brand)"></span><div><div class="nm">12 月华东区应收汇总 · 交给 AI</div><div class="st">第 3 / 5 步。顺带发现：逾期最多的那家，<b>上周工商变更了法人</b>，已写进汇总。</div><div class="bar"><i style="width:60%"></i></div></div></div>
+          <div class="row6"><span class="dot" style="background:var(--ok)"></span><div><div class="nm">供应商对账 · 每周一</div><div class="st">12-01 完成，2 处差异，其中 1 处对方已在钉钉群里确认。</div></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="asst">
+    <div class="ah"><div class="face">AI</div><div class="ttl">助手</div><span class="ctx">当前：首页</span></div>
+    <div class="msgs">
+      <div class="m a">早上好！可以直接点上面的技能，也可以告诉我要什么结果。
+        <div class="sugs"><span class="sug">FK-1203 为什么建议按时付</span><span class="sug">宁波某某制造还有什么动静</span></div></div>
+      <div class="m u">FK-1203 为什么建议按时付？</div>
+      <div class="m a"><div class="meta">用了：金蝶付款记录 · 钉钉采购群 · 网络 · 12 秒</div>
+        过去 12 个月我们付它 8 次，平均晚 9 天，最长 21 天。它 11 月在官网公告：账期内付款的客户优先排产。我们采购群里提到 1 月有一批急单要它供货。<br><br>
+        <span style="color:var(--mute)">“优先排产”是对方公告的说法，它内部怎么给客户打分，我看不到，没有写成结论。</span>
+        <div class="sugs"><span class="sug">起草一句话附在审批意见里</span></div></div>
+    </div>
+    <div class="composer">
+      <div class="ph">交给助手一件事…</div>
+      <div class="tools"><span class="chip">附件</span><span class="chip">/ 技能</span><span class="send">↑</span></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ 屏 1（第五版）：回到第一版，能力在焦点位置；下面的“需要你判断 / 交办中”由技能从金蝶、钉钉等系统抓取 ============ -->
+<section class="screen" id="s1v5">
   <nav class="rail">
     <div class="logo">cz</div>
     <div class="ri on"><span class="ic"></span>首页</div>
