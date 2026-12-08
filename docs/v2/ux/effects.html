@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>czon 2.0 · 界面效果样稿</title>
+<style>
+  :root{
+    --brand:#002fa7; --brand-hover:#00247f; --brand-soft:#edf3ff; --brand-line:#d6e1fa;
+    --ink:#18181b; --ink-2:#52525b; --ink-3:#a1a1aa; --line:rgba(9,9,11,.08);
+    --surface:#fff; --surface-2:#fafafa; --tray:#f4f4f5;
+    --ok:#13795b; --ok-soft:#eaf7f1; --danger:#be3128; --danger-soft:#fff0ef; --warn:#9a5b00; --warn-soft:#fff6df;
+    --ai:linear-gradient(90deg,#002fa7,#4f6bff,#9b8cff,#4f6bff,#002fa7);
+    --shadow-raised:0 1px 2px rgba(9,9,11,.05),0 0 0 1px var(--line);
+    --shadow-float:0 1px 2px rgba(9,9,11,.05),0 12px 32px -8px rgba(9,9,11,.12),0 0 0 1px var(--line);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f4f4f5;color:var(--ink);font-size:13px;line-height:1.5;letter-spacing:-.01em}
+  .page{padding:40px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:1440px;margin:0 auto}
+  .demo{display:flex;flex-direction:column;gap:10px}
+  .demo>.cap{font-size:12px;color:var(--ink-2)} .demo>.cap b{color:var(--ink);font-weight:600;margin-right:6px}
+  body.solo .page{display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:48px}
+  body.solo .demo{display:none;width:860px} body.solo .demo.on{display:flex}
+  .card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow-float);overflow:hidden}
+  .tray{background:var(--tray);border-radius:22px;padding:6px}
+  .tray>.card{border-radius:16px}
+  .btn{height:32px;padding:0 14px;border-radius:9px;border:0;background:var(--surface);box-shadow:var(--shadow-raised);font:inherit;font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:transform .1s}
+  .btn:active{transform:scale(.97)}
+  .btn.pri{background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(0,47,167,.25)}
+  .btn.pri:hover{background:var(--brand-hover)}
+  .btn.ghost{box-shadow:none;background:transparent;color:var(--ink-2)}
+  .kbd{font-size:10.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:15px}
+  .btn.pri .kbd{color:#c9d6ff;border-color:rgba(255,255,255,.25)}
+  .seg{display:inline-flex;background:var(--tray);border-radius:9px;padding:2px;position:relative}
+  .seg span{position:relative;z-index:1;padding:3px 11px;font-size:12px;color:var(--ink-2);cursor:pointer;border-radius:7px;transition:color .2s}
+  .seg span.on{color:var(--ink);background:var(--surface);box-shadow:var(--shadow-raised)}
+  .tnum{font-variant-numeric:tabular-nums}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* ============ 1 运行瀑布 ============ */
+  .wf-h{display:flex;align-items:center;gap:10px;padding:18px 20px 12px}
+  .wf-h .t{font-size:15px;font-weight:600}
+  .wf-h .st{font-size:12px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:0 7px}
+  .wf-h .seg{margin-left:auto}
+  .wf-sum{padding:0 20px 14px}
+  .wf-sum .bar{display:flex;height:8px;border-radius:5px;overflow:hidden;gap:2px}
+  .wf-sum .bar i{display:block;height:100%}
+  .wf-sum .lg{display:flex;gap:14px;margin-top:7px;font-size:11.5px;color:var(--ink-2)}
+  .wf-sum .lg em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-0px}
+  .c-model{background:#7d93e6} .c-tool{background:#002fa7} .c-wait{background:repeating-linear-gradient(135deg,#f2c46b 0 4px,#f8dda3 4px 8px)} .c-know{background:#b9c6f2}
+  .wf-axis{display:grid;grid-template-columns:240px 1fr 64px;padding:0 20px 4px;font-size:10.5px;color:var(--ink-3)}
+  .wf-axis .ticks{display:flex;justify-content:space-between}
+  .wf-row{display:grid;grid-template-columns:240px 1fr 64px;align-items:center;padding:7px 20px;border-top:1px solid var(--line);transition:background .3s}
+  .wf-row .nm{font-size:12.8px;display:flex;gap:7px;align-items:center;padding-right:10px}
+  .wf-row .nm .d{width:6px;height:6px;border-radius:50%;flex:none}
+  .wf-row.sub .nm{padding-left:16px;color:var(--ink-2)}
+  .wf-row .trk{position:relative;height:16px}
+  .wf-row .seg-b{position:absolute;top:3px;height:10px;border-radius:4px;transform-origin:left;animation:grow .6s cubic-bezier(.3,0,.2,1) both}
+  .wf-row .seg-b.fail{background:var(--danger);opacity:.55}
+  .wf-row .dur{text-align:right;font-size:11.5px;color:var(--ink-2)}
+  .wf-row.wait{background:#fffdf7;box-shadow:inset 0 0 0 1px #f5dfae;border-radius:12px;margin:6px 10px;padding:12px 10px;grid-template-columns:230px 1fr 64px;border-top:0;transform:translateY(-1px)}
+  .wf-row.wait+.wf-row{border-top:0}
+  .wf-ask{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:10px;font-size:12.5px}
+  .wf-ask .q{flex:1;color:var(--ink)}
+  .wf-ask .q small{display:block;color:var(--ink-2);font-size:11.5px}
+  .wf-run{background:var(--ai);background-size:300% 100%;animation:grow .6s both,flow 2.4s linear infinite}
+  .wf-foot{display:flex;gap:16px;padding:12px 20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-2)}
+  .wf-foot b{color:var(--ink);font-weight:600}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes flow{to{background-position:300% 0}}
+  .wf-steps{display:none}
+  .wf.steps .wf-story{display:none} .wf.steps .wf-steps{display:inline}
+
+  /* ============ 2 文档修改对比 ============ */
+  .df-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .df-h .ic{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+  .df-h .t{font-weight:600;font-size:14px} .df-h .p{font-size:11.5px;color:var(--ink-3)}
+  .df-h .cnt{margin-left:8px;font-size:12px} .cnt .a{color:var(--ok)} .cnt .r{color:var(--danger)}
+  .ticks22{display:flex;gap:2px;margin-left:6px} .ticks22 i{width:3px;height:10px;border-radius:1px;background:var(--tray)}
+  .ticks22 i.a{background:var(--ok)} .ticks22 i.r{background:var(--danger)}
+  .df-h .seg{margin-left:auto}
+  .df-body{padding:14px 20px;display:flex;flex-direction:column;gap:12px;max-height:440px;overflow:hidden}
+  .hunk{border-radius:12px;box-shadow:var(--shadow-raised);overflow:hidden;transition:box-shadow .2s}
+  .hunk.focus{box-shadow:0 0 0 2px var(--brand-line),0 0 0 1px var(--brand)}
+  .hunk-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2)}
+  .hunk-h b{color:var(--ink);font-weight:600}
+  .hunk-h .acts{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .hunk-h .btn{height:26px;padding:0 9px;font-size:12px}
+  .verdict{font-size:11.5px;border-radius:6px;padding:0 7px;line-height:20px}
+  .verdict.a{background:var(--ok-soft);color:var(--ok)} .verdict.r{background:var(--danger-soft);color:var(--danger)}
+  .para{padding:10px 14px;font-size:13.5px;line-height:1.85;color:var(--ink)}
+  .para del{background:color-mix(in srgb,var(--danger) 12%,transparent);color:#8f2a23;text-decoration:line-through;text-decoration-color:rgba(190,49,40,.5);border-radius:3px;padding:0 2px}
+  .para ins{background:color-mix(in srgb,var(--ok) 14%,transparent);color:#0d5c45;text-decoration:none;border-radius:3px;padding:0 2px}
+  .split2{display:grid;grid-template-columns:1fr 1fr}
+  .split2 .para+.para{border-left:1px solid var(--line)}
+  .split2 .lab{font-size:11px;color:var(--ink-3);display:block;margin-bottom:2px}
+  .hunk.done-a .para ins{background:transparent;color:inherit} .hunk.done-a .para del{display:none}
+  .hunk.done-r .para del{background:transparent;color:inherit;text-decoration:none} .hunk.done-r .para ins{display:none}
+  .df-foot{display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--line)}
+  .pips{display:flex;gap:4px} .pips i{width:16px;height:3px;border-radius:2px;background:#d4d4d8;transition:transform .2s,background .2s}
+  .pips i.on{transform:scaleY(1.6);background:var(--brand)} .pips i.a{background:var(--ok)} .pips i.r{background:var(--danger)}
+  .df-foot .msg{font-size:12px;color:var(--ink-2)}
+  .df-foot .r{margin-left:auto;display:flex;gap:8px}
+
+  /* ============ 3 语音纪要 ============ */
+  .vn{width:440px;padding:16px;border-radius:22px}
+  .vn-top{display:flex;align-items:center;gap:12px}
+  .play{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+  .play svg{width:14px;height:14px}
+  .wave{flex:1;display:grid;grid-template-columns:repeat(38,1fr);gap:2px;height:34px;align-items:center;cursor:pointer}
+  .wave .col{display:flex;flex-direction:column;gap:2px;justify-content:center;align-items:center}
+  .wave .col i{width:3px;height:3px;border-radius:50%;background:var(--ink);opacity:.07}
+  .wave .col.lit i.on{opacity:.28} .wave .col.played i.on{opacity:1;background:var(--brand)}
+  .vn-time{font-size:12px;color:var(--ink-2);width:74px;text-align:right}
+  .vn-row2{display:flex;gap:8px;margin-top:12px;align-items:center}
+  .pill{height:26px;padding:0 10px;border-radius:13px;background:var(--tray);font-size:12px;color:var(--ink-2);display:inline-flex;align-items:center;gap:5px;border:0;cursor:pointer}
+  .pill .ar{transition:transform .25s;display:inline-block}
+  .vn.open .pill .ar{transform:rotate(180deg)}
+  .vn-ai{margin-left:auto;font-size:11.5px;color:var(--ink-3)}
+  .vn-tr{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.3,0,.2,1)}
+  .vn.open .vn-tr{max-height:220px}
+  .vn-tr p{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.8}
+  .vn-tr p span{color:var(--ink-3);transition:color .2s} .vn-tr p span.read{color:var(--ink)}
+  .vn-tr .todo{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+  .vn-tr .todo div{display:flex;gap:8px;align-items:center;font-size:12.5px;background:var(--surface-2);border-radius:10px;padding:7px 10px;box-shadow:var(--shadow-raised)}
+  .vn-tr .todo em{font-style:normal;font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:0 6px}
+
+  /* ============ 4 智能体画布 ============ */
+  .cv{display:grid;grid-template-columns:300px 1fr;height:520px}
+  .cv-chat{border-right:1px solid var(--line);display:flex;flex-direction:column;background:var(--surface-2)}
+  .cv-chat .hd{padding:14px 16px;font-weight:600;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center}
+  .ai-dot{width:20px;height:20px;border-radius:6px;background:var(--ai);background-size:300% 100%;animation:flow 3s linear infinite}
+  .cv-chat .body{flex:1;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+  .u{align-self:flex-end;background:var(--brand);color:#fff;border-radius:12px 12px 4px 12px;padding:8px 11px;font-size:12.5px;max-width:92%}
+  .stp{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink-2);opacity:0;transform:translateY(4px);animation:in .3s forwards}
+  .stp .ck{width:16px;height:16px;border-radius:50%;border:1.5px solid #d4d4d8;display:flex;align-items:center;justify-content:center;flex:none}
+  .stp.done .ck{background:var(--ok);border-color:var(--ok)}
+  .stp.done .ck::after{content:"";width:6px;height:3px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+  .stp.run .ck{border-color:var(--brand);border-top-color:transparent;animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes in{to{opacity:1;transform:none}}
+  .cv-chat .ask{margin:0 14px 14px;background:var(--surface);border-radius:14px;box-shadow:var(--shadow-raised);padding:11px 12px;font-size:12.5px;opacity:0;animation:in .3s forwards}
+  .cv-chat .ask .row{display:flex;gap:6px;margin-top:8px}
+  .cv-paper{padding:26px 30px;overflow:hidden;position:relative}
+  .w{opacity:0;animation:in .35s forwards}
+  body.end .w,body.end .stp,body.end .ask{animation:none!important;opacity:1!important;transform:none!important}
+  .cv-paper h3{font-size:20px;font-weight:500;letter-spacing:-.03em}
+  .cv-paper .sub{color:var(--ink-2);font-size:12.5px;margin-top:2px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+  .stat{border-radius:12px;box-shadow:var(--shadow-raised);padding:11px 13px}
+  .stat .l{font-size:11.5px;color:var(--ink-2)} .stat .v{font-size:22px;font-weight:500;letter-spacing:-.02em}
+  .stat .v small{font-size:12px;color:var(--ink-2);margin-left:2px}
+  .cards{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .cc{border-radius:12px;box-shadow:var(--shadow-raised);padding:10px 13px;font-size:12.8px;line-height:1.65}
+  .cc b{font-weight:600} .mention{color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:0 4px}
+  .chips{display:flex;gap:6px;margin-top:6px}
+  .chip{font-size:11px;color:var(--ink-2);background:var(--tray);border-radius:6px;padding:0 7px;display:inline-flex;gap:5px;align-items:center}
+  .chip i{width:6px;height:6px;border-radius:50%}
+  .cv-paper .note{margin-top:14px;font-size:11.5px;color:var(--ink-3)}
+  .writing{position:absolute;right:22px;top:22px;font-size:11.5px;color:var(--brand);display:flex;gap:6px;align-items:center}
+  .writing i{width:6px;height:6px;border-radius:50%;background:var(--brand);animation:breath 1.2s ease-in-out infinite}
+  @keyframes breath{50%{opacity:.25}}
+
+  /* ============ 5 指标解读 ============ */
+  .mx{padding:22px 26px}
+  .mx-tabs{display:flex;align-items:center;gap:4px}
+  .mx-tabs span{padding:3px 11px;border-radius:8px;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+  .mx-tabs span.on{background:var(--tray);color:var(--ink)}
+  .mx-tabs .per{margin-left:auto;font-size:12px;color:var(--ink-3)}
+  .mx-big{font-size:46px;font-weight:500;letter-spacing:-.04em;margin-top:14px;transition:color .2s}
+  .mx-big.quiet{color:var(--ink-3)}
+  .mx-line{font-size:13.5px;color:var(--ink-2)} .mx-line b{color:var(--ink);font-weight:600}
+  .mx-why{margin-top:14px;font-size:13.5px;line-height:1.85;color:var(--ink)}
+  .drv{text-decoration:underline dotted;text-decoration-color:var(--ink-3);text-underline-offset:4px;cursor:pointer;border-radius:4px;transition:all .15s}
+  .drv.hot{text-decoration-color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}
+  .mx-list{margin-top:14px}
+  .mx-list div{display:grid;grid-template-columns:1fr auto;padding:9px 0;border-top:1px solid var(--line);transition:opacity .2s;cursor:pointer}
+  .mx-list div span{font-size:13px} .mx-list div small{display:block;color:var(--ink-3);font-size:11.5px}
+  .mx-list div b{font-weight:500;align-self:center}
+  .mx-list.dim div{opacity:.45} .mx-list.dim div.hot{opacity:1}
+  .mx-without{font-size:12px;color:var(--ink-2);height:18px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- 1 运行瀑布 -->
+<section class="demo" id="waterfall">
+  <div class="cap"><b>1 · 运行瀑布</b>一次交办的完整过程：时间花在哪、每一步做了什么、哪一步在等你。等你的那一步会浮起来，直接确认</div>
+  <div class="card wf" id="wf">
+    <div class="wf-h"><span class="t">12 月华东区应收汇总</span><span class="st">等你确认</span>
+      <div class="seg"><span class="on" data-v="story">按过程</span><span data-v="steps">按步骤</span></div></div>
+    <div class="wf-sum">
+      <div class="bar"><i class="c-know" style="width:9%"></i><i class="c-tool" style="width:38%"></i><i class="c-model" style="width:21%"></i><i class="c-wait" style="width:32%"></i></div>
+      <div class="lg"><span><em class="c-know"></em>查知识库 4 秒</span><span><em class="c-tool"></em>读金蝶和银行流水 17 秒</span><span><em class="c-model"></em>AI 比对 9 秒</span><span><em class="c-wait"></em>等你 14 秒</span></div>
+    </div>
+    <div class="wf-axis"><span></span><div class="ticks"><span>0s</span><span>10s</span><span>20s</span><span>30s</span><span>40s</span></div><span></span></div>
+    <div class="wf-row"><div class="nm"><span class="d c-know"></span><span class="wf-story">读了华东区 41 家客户名单</span><span class="wf-steps">knowledge.search</span></div><div class="trk"><i class="seg-b c-know" style="left:0;width:9%"></i></div><div class="dur tnum">4.1s</div></div>
+    <div class="wf-row"><div class="nm"><span class="d c-tool"></span><span class="wf-story">从金蝶查到 12 月 23 张应收单</span><span class="wf-steps">connector.kingdee.query</span></div><div class="trk"><i class="seg-b fail" style="left:9%;width:5%"></i><i class="seg-b c-tool" style="left:15%;width:17%;animation-delay:.1s"></i></div><div class="dur tnum">9.6s</div></div>
+    <div class="wf-row sub"><div class="nm"><span class="wf-story">第一次超时，自动重试成功</span><span class="wf-steps">retry 1/3 · timeout</span></div><div class="trk"></div><div class="dur"></div></div>
+    <div class="wf-row"><div class="nm"><span class="d c-tool"></span><span class="wf-story">读取 12 月银行流水</span><span class="wf-steps">file.read · bank_1207.xlsx</span></div><div class="trk"><i class="seg-b c-tool" style="left:32%;width:15%;animation-delay:.2s"></i></div><div class="dur tnum">6.3s</div></div>
+    <div class="wf-row"><div class="nm"><span class="d c-model"></span><span class="wf-story">逐笔比对，发现 1 笔回款没登记</span><span class="wf-steps">model.reason · 3.2 万 token</span></div><div class="trk"><i class="seg-b c-model" style="left:47%;width:21%;animation-delay:.3s"></i></div><div class="dur tnum">9.0s</div></div>
+    <div class="wf-row wait"><div class="nm"><span class="d c-wait"></span><b style="font-weight:600"><span class="wf-story">要在金蝶新建一张收款单</span><span class="wf-steps">connector.kingdee.write</span></b></div><div class="trk"><i class="seg-b wf-run" style="left:68%;width:32%;animation-delay:.4s"></i></div><div class="dur tnum" id="waitT">14s</div>
+      <div class="wf-ask"><div class="q">华东某某公司 ¥128,000.00 · 2026-12-07<small>依据：银行流水同名同金额到账，摘要“12 月货款”</small></div><button class="btn">不执行</button><button class="btn pri">确认执行 <span class="kbd">↵</span></button></div></div>
+    <div class="wf-row" style="opacity:.45"><div class="nm"><span class="d" style="background:#d4d4d8"></span><span class="wf-story">生成汇总 Excel，发到财务群</span><span class="wf-steps">file.write · notify</span></div><div class="trk"></div><div class="dur">待开始</div></div>
+    <div class="wf-foot"><span>用了 <b class="tnum">3.2 万</b> Token</span><span>代表 <b>张三</b></span><span>沙箱 <b>无网络 · 只读金蝶</b></span></div>
+  </div>
+</section>
+
+<!-- 2 文档修改对比 -->
+<section class="demo" id="diff">
+  <div class="cap"><b>2 · 文档修改对比</b>给不写代码的人看的“改了什么”：制度文档、技能说明、AI 改写的报告，逐处接受或拒绝。键盘 J/K 切换，A 接受，R 拒绝</div>
+  <div class="card" id="df">
+    <div class="df-h"><span class="ic">DOC</span><div><div class="t">差旅报销制度</div><div class="p">v3 → v4 · 王五修改 · 今天 10:20</div></div>
+      <span class="cnt tnum"><span class="a">+46 字</span> <span class="r">−21 字</span></span><span class="ticks22" id="tk"></span>
+      <div class="seg" id="dfseg"><span class="on" data-v="inline">合并看</span><span data-v="split">左右对比</span></div></div>
+    <div class="df-body" id="hunks"></div>
+    <div class="df-foot"><div class="pips" id="pips"></div><span class="msg" id="dfmsg"></span>
+      <div class="r" id="dfbtn"><button class="btn" data-all="r">全部拒绝</button><button class="btn pri" data-all="a">全部接受</button></div></div>
+  </div>
+</section>
+
+<!-- 3 语音纪要 -->
+<section class="demo" id="voice">
+  <div class="cap"><b>3 · 语音纪要</b>手机上录一段话交给 AI：波形、倍速、逐字稿随播放点亮，AI 从里面提出待办</div>
+  <div style="display:flex;justify-content:center;padding:30px 0">
+  <div class="card vn open" id="vn">
+    <div class="vn-top"><button class="play" id="play"><svg viewBox="0 0 14 14" fill="currentColor"><path d="M3 1.5v11l9-5.5z"/></svg></button>
+      <div class="wave" id="wave"></div><div class="vn-time tnum" id="vt">0:00 / 0:38</div></div>
+    <div class="vn-row2"><button class="pill" id="spd">1×</button><button class="pill" id="trb">逐字稿 <span class="ar">⌃</span></button><span class="vn-ai">张三 · 拜访宁波某某制造后</span></div>
+    <div class="vn-tr"><p id="tr"></p>
+      <div class="todo"><div><em>待办</em>12 月 15 日前把对账单发给对方财务</div><div><em>待办</em>和销售确认第二批货的交期</div></div></div>
+  </div></div>
+</section>
+
+<!-- 4 智能体画布 -->
+<section class="demo" id="canvas">
+  <div class="cap"><b>4 · 智能体画布</b>左边说一句话，右边结果自己“写”出来：标题、数字累加、要点卡片；最后问你要不要变成每周自动做</div>
+  <div class="card cv" id="cv">
+    <div class="cv-chat"><div class="hd"><span class="ai-dot"></span>助手</div>
+      <div class="body" id="cvb"><div class="u">帮我看看华东区这个月回款情况，重点说逾期的</div></div>
+      <div class="ask" id="cvask" style="display:none">要不要每周一早上自动发你一份？<div class="row"><button class="btn pri">好，每周一</button><button class="btn ghost">不用</button></div></div></div>
+    <div class="cv-paper" id="cvp"><div class="writing" id="cvw"><i></i>正在写</div></div>
+  </div>
+</section>
+
+<!-- 5 指标解读 -->
+<section class="demo" id="metric">
+  <div class="cap"><b>5 · 指标解读</b>数字变化用一句话说清楚，不用红绿箭头；指到某个原因，大数字立刻变成“去掉它之后”的样子</div>
+  <div class="card mx" id="mx">
+    <div class="mx-tabs"><span class="on">回款</span><span>应收</span><span>逾期</span><span class="per">12 月 · 截至 12 月 8 日</span></div>
+    <div class="mx-big tnum" id="mxv">¥1,960,000</div>
+    <div class="mx-without" id="mxw"></div>
+    <div class="mx-line">比 11 月同期 <b>多 ¥310,000</b>，增长 19%</div>
+    <div class="mx-why">主要来自 <span class="drv" data-i="0">华东某某公司提前付了二期款</span>，以及 <span class="drv" data-i="1">两家新客户首单回款</span>；被 <span class="drv" data-i="2">宁波某某制造逾期</span> 抵消了一部分。</div>
+    <div class="mx-list" id="mxl">
+      <div data-i="0"><span>华东某某公司<small>二期款提前 20 天到账</small></span><b class="tnum">+¥256,000</b></div>
+      <div data-i="1"><span>新客户首单<small>杭州某某贸易、苏州某某科技</small></span><b class="tnum">+¥164,000</b></div>
+      <div data-i="2"><span>宁波某某制造<small>逾期 45 天未付</small></span><b class="tnum">−¥110,000</b></div>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+const [solo,mode]=location.hash.slice(1).split('!');const K=mode==='end'?0:1;const later=(fn,ms)=>K?setTimeout(fn,ms):fn();
+if(mode==='end')document.body.classList.add('end');
+if(solo){document.body.classList.add('solo');const el=document.getElementById(solo);if(el)el.classList.add('on');}
+
+/* 1 waterfall toggle + waiting timer */
+document.querySelectorAll('#wf .seg span').forEach(s=>s.onclick=()=>{document.querySelectorAll('#wf .seg span').forEach(x=>x.classList.remove('on'));s.classList.add('on');document.getElementById('wf').classList.toggle('steps',s.dataset.v==='steps');});
+let wt=14;setInterval(()=>{wt++;document.getElementById('waitT').textContent=wt+'s';},1000);
+
+/* 2 diff */
+const H=[
+ {scope:'第 3 条 · 住宿标准',a:'一线城市住宿标准为每晚 <del>500</del><ins>600</ins> 元，其他城市每晚 <del>350</del><ins>400</ins> 元。',o:'一线城市住宿标准为每晚 500 元，其他城市每晚 350 元。',n:'一线城市住宿标准为每晚 600 元，其他城市每晚 400 元。'},
+ {scope:'第 5 条 · 交通',a:'出差乘坐高铁<del>一律</del>二等座<ins>；单程超过 5 小时的，可乘坐一等座</ins>。',o:'出差乘坐高铁一律二等座。',n:'出差乘坐高铁二等座；单程超过 5 小时的，可乘坐一等座。'},
+ {scope:'第 8 条 · 报销时限',a:'出差结束后 <del>30</del><ins>15</ins> 日内提交报销，<ins>逾期需部门负责人说明原因，</ins>超过 60 日不予报销。',o:'出差结束后 30 日内提交报销，超过 60 日不予报销。',n:'出差结束后 15 日内提交报销，逾期需部门负责人说明原因，超过 60 日不予报销。'},
+];
+const st=H.map(()=>null);let fo=0,view='inline';
+function renderDiff(){
+  const box=document.getElementById('hunks');box.innerHTML='';
+  H.forEach((h,i)=>{const d=document.createElement('div');d.className='hunk'+(i===fo?' focus':'')+(st[i]==='a'?' done-a':st[i]==='r'?' done-r':'');
+    const acts=st[i]?`<span class="verdict ${st[i]}">${st[i]==='a'?'已接受':'已拒绝'}</span><button class="btn ghost" data-u="${i}">撤销</button>`:`<button class="btn" data-v="r" data-i="${i}">拒绝 <span class="kbd">R</span></button><button class="btn pri" data-v="a" data-i="${i}">接受 <span class="kbd">A</span></button>`;
+    const body=view==='inline'?`<div class="para">${h.a}</div>`:`<div class="split2"><div class="para"><span class="lab">v3</span>${h.o}</div><div class="para"><span class="lab">v4</span>${h.n}</div></div>`;
+    d.innerHTML=`<div class="hunk-h"><b>${h.scope}</b>${acts.replace(/^/,'<span class="acts">')+'</span>'}</div>${body}`;box.appendChild(d);});
+  document.getElementById('pips').innerHTML=H.map((_,i)=>`<i class="${i===fo?'on ':''}${st[i]||''}"></i>`).join('');
+  const left=st.filter(x=>!x).length,a=st.filter(x=>x==='a').length,r=st.filter(x=>x==='r').length;
+  document.getElementById('dfmsg').textContent=left?`还有 ${left} 处待看 · 共 ${H.length} 处`:`接受 ${a} 处 · 拒绝 ${r} 处`;
+  document.getElementById('dfbtn').innerHTML=left?'<button class="btn" data-all="r">全部拒绝</button><button class="btn pri" data-all="a">全部接受</button>':`<button class="btn pri">发布 v4（${a} 处修改）</button>`;
+  const tk=[];for(let k=0;k<22;k++)tk.push(`<i class="${k<14?'a':k<20?'r':''}"></i>`);document.getElementById('tk').innerHTML=tk.join('');
+}
+document.getElementById('df').addEventListener('click',e=>{const b=e.target.closest('button,span[data-v]');if(!b)return;
+  if(b.dataset.u!==undefined){st[+b.dataset.u]=null;}
+  else if(b.dataset.i!==undefined){st[+b.dataset.i]=b.dataset.v;fo=Math.min(H.length-1,+b.dataset.i+1);}
+  else if(b.dataset.all){st.forEach((_,i)=>st[i]=st[i]||b.dataset.all);}
+  else if(b.parentElement.id==='dfseg'){view=b.dataset.v;document.querySelectorAll('#dfseg span').forEach(x=>x.classList.toggle('on',x===b));}
+  renderDiff();});
+document.addEventListener('keydown',e=>{if(!document.getElementById('diff').offsetParent)return;const k=e.key.toLowerCase();
+  if(k==='j')fo=Math.min(H.length-1,fo+1);else if(k==='k')fo=Math.max(0,fo-1);else if(k==='a'||k==='r'){st[fo]=k;fo=Math.min(H.length-1,fo+1);}else if(k==='u')st[fo]=null;else return;renderDiff();});
+st[0]='a';fo=1;renderDiff();
+
+/* 3 voice note */
+const words='刚和宁波某某制造的财务开完会。他们 12 月的货款下周会付一半，剩下一半要等我们把对账单发过去，我答应 12 月 15 日前发。另外他们问第二批货的交期，我得和销售确认一下。'.match(/[^，。]+[，。]?/g);
+const dur=38,wv=document.getElementById('wave');
+const peaks=Array.from({length:38},(_,i)=>{const x=Math.sin(i*.7)*.5+Math.sin(i*1.9)*.3+.6;return (i%13===12)?0:Math.max(1,Math.min(7,Math.round(x*4.2)));});
+peaks.forEach(p=>{const c=document.createElement('div');c.className='col lit';for(let r=0;r<7;r++){const d=document.createElement('i');if(Math.abs(r-3)<p/2)d.className='on';c.appendChild(d);}wv.appendChild(c);});
+document.getElementById('tr').innerHTML=words.map(w=>`<span>${w}</span>`).join('');
+let t=0,playing=false,speed=1,last=0;
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function paint(){const f=t/dur;[...wv.children].forEach((c,i)=>c.classList.toggle('played',i/38<f));
+  [...document.querySelectorAll('#tr span')].forEach((s,i)=>s.classList.toggle('read',i/words.length<f));
+  document.getElementById('vt').textContent=fmt(t)+' / '+fmt(dur);}
+function tick(ts){if(!playing)return;if(last)t=Math.min(dur,t+(ts-last)/1000*speed);last=ts;paint();if(t>=dur){playing=false;setIcon();return;}requestAnimationFrame(tick);}
+function setIcon(){document.querySelector('#play svg').innerHTML=playing?'<path d="M3 1.5h3v11H3zM8 1.5h3v11H8z"/>':'<path d="M3 1.5v11l9-5.5z"/>';}
+document.getElementById('play').onclick=()=>{playing=!playing;last=0;if(t>=dur)t=0;setIcon();if(playing)requestAnimationFrame(tick);};
+wv.onclick=e=>{const r=wv.getBoundingClientRect();t=(e.clientX-r.left)/r.width*dur;paint();};
+document.getElementById('spd').onclick=e=>{speed=speed===1?1.5:speed===1.5?2:1;e.target.textContent=speed+'×';};
+document.getElementById('trb').onclick=()=>document.getElementById('vn').classList.toggle('open');
+t=17;paint();
+
+/* 4 canvas: scripted reveal */
+const steps=[['查询金蝶 12 月应收',600],['比对银行流水',1300],['按客户汇总逾期',2000]];
+const cvb=document.getElementById('cvb');
+steps.forEach(([s,ms],i)=>{const d=document.createElement('div');d.className='stp run';d.style.animationDelay=K*(ms-500)+'ms';d.innerHTML=`<span class="ck"></span>${s}`;cvb.appendChild(d);later(()=>{d.className='stp done';d.style.opacity=1;d.style.transform='none';},K*(ms+500));});
+const P=document.getElementById('cvp');
+const parts=[
+ [700,'<h3>华东区 12 月回款</h3><div class="sub">截至 12 月 8 日 · 数据来自金蝶（只读）和银行流水</div>'],
+ [1300,'<div class="stats"><div class="stat"><div class="l">应收</div><div class="v tnum" data-to="342">0<small>万</small></div></div><div class="stat"><div class="l">已回款</div><div class="v tnum" data-to="196">0<small>万</small></div></div><div class="stat"><div class="l">逾期超 30 天</div><div class="v tnum" data-to="41">0<small>万</small></div></div></div>'],
+ [2100,'<div class="cards"><div class="cc"><b>宁波某某制造</b>逾期 45 天，¥210,000。上次催收 11-20，负责人 <span class="mention">@赵六</span><div class="chips"><span class="chip"><i style="background:#be3128"></i>高</span><span class="chip">金蝶 AR-2611-0139</span></div></div><div class="cc"><b>杭州某某贸易</b>逾期 38 天，¥120,000。对方说等发票，<span class="mention">@张三</span> 可以先补开<div class="chips"><span class="chip"><i style="background:#9a5b00"></i>中</span></div></div></div>'],
+ [2800,'<div class="note">另有 1 家逾期 31 天、金额较小，已列在附件 Excel 里。</div>'],
+];
+parts.forEach(([ms,h])=>later(()=>{const d=document.createElement('div');d.className='w';d.innerHTML=h;P.appendChild(d);
+  d.querySelectorAll('[data-to]').forEach(v=>{const to=+v.dataset.to,t0=performance.now();(function f(n){const k=K?Math.min(1,(n-t0)/700):1,e=1-Math.pow(1-k,3);v.firstChild.nodeValue=Math.round(to*e);if(k<1)requestAnimationFrame(f);})(t0);});},K*ms));
+later(()=>{document.getElementById('cvw').style.display='none';document.getElementById('cvask').style.display='block';},K*3300);
+
+/* 5 metric explainer */
+const base=1960000,del=[256000,164000,-110000],names=['华东某某公司提前付款','新客户首单','宁波某某制造逾期'];
+function money(v){return '¥'+v.toLocaleString('en-US');}
+function hot(i){const L=document.getElementById('mxl');L.classList.toggle('dim',i!==null);
+  document.querySelectorAll('#mx [data-i]').forEach(x=>x.classList.toggle('hot',i!==null&&+x.dataset.i===i));
+  const v=document.getElementById('mxv');v.classList.toggle('quiet',i!==null);v.textContent=money(i===null?base:base-del[i]);
+  document.getElementById('mxw').textContent=i===null?'':`去掉「${names[i]}」 · ${del[i]>0?'−':'+'}${money(Math.abs(del[i]))}，其余变化不变`;}
+document.querySelectorAll('#mx [data-i]').forEach(x=>{x.onmouseenter=()=>hot(+x.dataset.i);x.onmouseleave=()=>hot(null);});
+if(solo==='metric')hot(0);
+</script>
+</body>
+</html>
