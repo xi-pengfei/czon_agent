@@ -4,6 +4,27 @@
 
 ---
 
+## 第 23 轮 · 2026-12-08 · 用 czon 标志，导航还原
+
+### 问
+
+cz 用我们的logo 下面还是还原吧 太另类了
+
+### 答
+
+改好了，见 design-05 第 17 节。
+
+![首页第十二版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/home-12.png?raw=true)
+
+<img src="https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/nav-12.png?raw=true" width="76">
+
+- **左上角换成了 czon 正式标志。** 用的是 czon_marketing 定稿里的 `徽章-圆角方-浅底用.svg`，定稿说明里这一款用于浅色背景和 App 图标。
+- **导航图标还原为原来的样式。** 判断的数字角标保留。
+
+如果之后还想给导航换图标，我建议用常规的那一套（房子、勾选、列表这类），不再做另类的设计。
+
+---
+
 ## 第 22 轮 · 2026-12-08 · 数字放到下面；导航图标
 
 ### 问
@@ -14,7 +35,7 @@
 
 两处都改了，见 design-05 第 16 节。
 
-![首页第十一版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/home-11.png?raw=true)
+![首页第十一版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-11.png?raw=true)
 
 ### 1. “4 件事”放到下面
 
@@ -24,7 +45,7 @@
 
 ### 2. 左侧导航图标
 
-<img src="https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/nav-11.png?raw=true" width="76">
+<img src="https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/nav-11.png?raw=true" width="76">
 
 **样式：**
 - 线性图标，墨紫灰色。
@@ -60,7 +81,7 @@
 
 改好了，见 design-05 第 15 节。
 
-![首页第十版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/home-10.png?raw=true)
+![首页第十版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-10.png?raw=true)
 
 ### 1. 简报的标题叫“此刻”
 
