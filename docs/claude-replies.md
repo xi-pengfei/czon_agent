@@ -4,6 +4,76 @@
 
 ---
 
+## 第 24 轮 · 2026-12-08 · 整理设计共识；完成 M1 数据层
+
+### 问
+
+好现正整理现在整理下我的所有思路 摒弃掉废弃的 否定的  留下我们达成共识的 然后开始第一步
+
+### 答
+
+整理好了，第一步（M1 数据层）也做完了。
+
+### 一、思路整理
+
+**设计共识现在只有一个地方：** [docs/v2/README.md](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/README.md)。里面只留我们达成共识的内容：
+1. **定位：** 企业主权智能体平台，内网是基础场景，第一条链路是钉钉 + 金蝶。
+2. **两条最底层的约束：** 防止过度设计；技能是所有信息的唯一来源（平台只运行技能、显示输出、记录判断）。
+3. **使用者看到什么：** 导航、此刻、我的搭档、需要你判断（四个字段）、交办中（五个字段）、右侧助手、成果和效能（部门可见）、视觉、钉钉单向。
+4. **平台怎么运转：** 技能的三种用法、平台的五样东西、判断以后怎么办、Web 应用。
+5. **技术底座：** 已确认的选型和架构决定。
+6. **路线：** M1～M6，再到首页。
+7. **后期和不做。**
+8. **还没确认的：** 只剩三条。
+
+**摒弃掉的：**
+- 讨论过程中被取代的两份设计稿（交互设计 03、驱动 05）移到 `docs/v2/archive/`，开头标明“已归档，以 README 为准”。
+- 被撤回的想法在 README 第 4.5 节列了一个清单：本体层、平台级事件接入、四类结果和 8 项配置、管理员开关、自动任务独立概念、“今天”两栏首页、带按钮的“今天的安排”、“重新感知”、另类导航图标。列出来是为了以后不再提出来。
+- 技术文档（00、01、02、04）里和共识冲突的说法都改了，比如“需要我”改成“判断”，“自动任务”改成“技能定时运行”。
+
+**还没确认的三条（不影响开发）：**
+1. 运行时不提供“跳过所有确认”的模式，连接器写操作默认都要确认。
+2. 界面效果样稿（运行瀑布、文档修改对比等）是否按这个方式做。
+3. 对话里做成的一次性的事，AI 要不要问“要不要定时运行”。
+
+### 二、第一步：M1 数据层（已完成）
+
+**做了什么：**
+- **TypeScript 工作区：** 仓库根目录新增 `package.json`、`pnpm-workspace.yaml`。2.0 的代码放在 `packages/`、`apps/`，和 1.x 的 Python 代码互不影响。
+- **数据库结构：** `db/migrations/001_init.sql`，共 14 张表：
+  - 身份与组织：组织来源、部门、人员、人员与部门、账号、登录身份、登录会话、同步记录。
+  - 对话：会话、消息、成果文件（沿用 1.x 的结构）。
+  - 任务：任务、任务事件。
+  - 审计。
+- **迁移执行器：** `packages/db`。
+  - 多个进程同时启动，也只执行一次（数据库锁）。
+  - 每个迁移在自己的事务里，失败整体回滚。
+  - 已执行的迁移被改动会直接报错，不会悄悄跳过。
+- **类型安全的数据库访问：** 用 Kysely，每张表都有 TypeScript 类型。
+
+**验收：** 15 项集成测试全部通过，类型检查通过；用命令行对空库执行两次迁移，第一次建表，第二次提示已是最新。
+
+测试覆盖：
+- 空库一键迁移。
+- 重复执行和并发执行都只迁移一次。
+- 改动过的迁移报错。
+- 失败的迁移整体回滚。
+- 外部 ID 唯一、登录身份唯一、一人一账号。
+- 同一请求只生成一条任务。
+- 任务事件可以按序号补读。
+
+**测试不需要装 Docker 或 PostgreSQL：** 测试自带一个临时的 PostgreSQL 17，跑完就删。
+
+**这台电脑上我装了什么：** Node.js 24 和 pnpm，装在你用户目录的 `~/.local/node` 里，没有动系统。不要了直接删掉这个目录就行。
+
+### 三、下一步：M2
+
+M2 是 API 与 Worker：任务租约、Worker 主循环、事件推送、停止、失联标记，以及**判断和交办两个列表的数据模型**（README 第 3.2 节的四个字段和五个字段）。
+
+开始之前我先写 M2 的设计（表结构和接口），给你看过再写代码。你说“继续”我就开始。
+
+---
+
 ## 第 23 轮 · 2026-12-08 · 用 czon 标志，导航还原
 
 ### 问
@@ -297,7 +367,7 @@ cz 用我们的logo 下面还是还原吧 太另类了
 
 ### 答
 
-五点都已经改进设计和原型，写在 design-05 新增的第 12 节：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
+五点都已经改进设计和原型，写在 design-05 新增的第 12 节：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-05-work-drivers.md
 
 ![首页第六版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-6.png?raw=true)
 
@@ -388,7 +458,7 @@ M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 ### 答
 
-我理解你的意思，而且认同。现在企业的数据和流程很杂，平台要去统一它们，就是上一轮我提的本体层，这属于过度设计。技能是大家已经会做的东西，全部落在技能上最实际，MCP 只负责连得上。我已经按这个改了 design-05（新增第 11 节，以它为准），首页也回到了第一版的结构：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
+我理解你的意思，而且认同。现在企业的数据和流程很杂，平台要去统一它们，就是上一轮我提的本体层，这属于过度设计。技能是大家已经会做的东西，全部落在技能上最实际，MCP 只负责连得上。我已经按这个改了 design-05（新增第 11 节，以它为准），首页也回到了第一版的结构：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-05-work-drivers.md
 
 ### 一、你说的第一版
 
@@ -460,7 +530,7 @@ M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 ### 答
 
-这两个问题问到了点子上。完整逻辑和本体论我都补进了 design-05（第 8、9 节）：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
+这两个问题问到了点子上。完整逻辑和本体论我都补进了 design-05（第 8、9 节）：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-05-work-drivers.md
 
 ### 一、完整逻辑：一条链路，四个零件
 
@@ -581,7 +651,7 @@ M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 ### 答
 
-你提的是对的：驱动没说清楚，自动任务就是自嗨。这次先只回答这个根本问题，写成了单独的设计文档 05，你确认之前我不往下细化首页、自动任务和连接器：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
+你提的是对的：驱动没说清楚，自动任务就是自嗨。这次先只回答这个根本问题，写成了单独的设计文档 05，你确认之前我不往下细化首页、自动任务和连接器：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-05-work-drivers.md
 
 ### 一、AI 原生组织靠什么驱动
 
@@ -695,7 +765,7 @@ M1（PostgreSQL 数据层）不受这些影响，回复“开始 M1”随时开�
 
 ### 答
 
-按你的十点改完了。完整设计在 design-03 第四版：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-03-ux.md
+按你的十点改完了。完整设计在 design-03 第四版：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-03-ux.md
 
 ### 1. 问答记录改成一问一答
 
@@ -818,7 +888,7 @@ M1（PostgreSQL 数据层）不受这些影响，回复“开始 M1”随时开�
 
 ### 答
 
-你说得对，我按你要求的五个角度重新推导了一遍，结论是**首页重心改为“需要你”和“进行中”**，并重做了首页设计稿。完整推导：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-03-ux.md
+你说得对，我按你要求的五个角度重新推导了一遍，结论是**首页重心改为“需要你”和“进行中”**，并重做了首页设计稿。完整推导：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-03-ux.md
 
 ### 一、第一性原理
 
@@ -908,7 +978,7 @@ M1（PostgreSQL 数据层）不受这些问题影响，你回复“开始 M1”�
 
 ### 3. AI 原生门户（设计稿）
 
-完整说明：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-03-ux.md
+完整说明：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-03-ux.md
 
 **先想清楚 AI 原生的组织怎么工作。** 传统 OA 的假设是“人做事，系统记录和流转”，所以首页是一张待办表格。AI 原生组织反过来：**AI 做事，人负责交办、把关和判断。** 门户就要回答三个问题：
 
@@ -1000,7 +1070,7 @@ M1（PostgreSQL 数据层）不受这些问题影响，你回复“开始 M1”�
 
 - **文档索引和已确认的决定（新增，以后的唯一入口）：** https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/README.md
 - 技术选型（新增）：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-00-tech-stack.md
-- 交互设计（新增）：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-03-ux.md
+- 交互设计（新增）：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/archive/design-03-ux.md
 - 设计文档 01、02：已按最新决定修订
 
 ### 0. 最新交互放在最上面
