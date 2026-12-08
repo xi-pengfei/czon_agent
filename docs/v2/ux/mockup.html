@@ -246,12 +246,107 @@
   .logo,.send,.m.u,.lv.cur,.who.me{background:var(--brand)}
   .ck.n{border-color:var(--brand)}
   .ri.on{color:var(--brand)}
+  /* 第五版首页：来源、置顶、折叠 */
+  .hint5{font-size:12px;color:var(--mute)} .sub5{font-size:12px;color:var(--mute)}
+  .pin5{font-size:10.5px;font-weight:500;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:1px}
+  .src5{font-size:11.5px;color:var(--mute)}
+  .p-dd{background:#EEF4FB;color:#2F6CB3}
+  .more5{font-size:12.5px;color:var(--sub);padding:8px 4px}
+  #s1 .dc{gap:6px;padding:12px 15px}
 </style>
 </head>
 <body>
 
-<!-- ============ 屏 1（第四版）：今天 = 需要你 + AI 在替你做 ============ -->
+<!-- ============ 屏 1（第五版）：回到第一版，能力在焦点位置；下面的“需要你判断 / 交办中”由技能从金蝶、钉钉等系统抓取 ============ -->
 <section class="screen" id="s1">
+  <nav class="rail">
+    <div class="logo">cz</div>
+    <div class="ri on"><span class="ic"></span>首页</div>
+    <div class="ri"><span class="badge">4</span><span class="ic"></span>需要我</div>
+    <div class="ri"><span class="ic"></span>交办</div>
+    <div class="ri"><span class="ic"></span>技能</div>
+    <div class="ri"><span class="ic"></span>应用</div>
+    <div class="ri"><span class="ic"></span>成果</div>
+    <div class="sp"></div>
+    <div class="avatar">张</div>
+  </nav>
+
+  <main class="main">
+    <div class="hello">
+      <h1>早上好，张三</h1>
+      <div class="brief"><b>4 件事需要你判断</b>（金蝶 2、钉钉 1、交办 1）；<b>与你有关的 5 个流程</b>在进行，其中 1 个卡住超过 2 天。</div>
+    </div>
+
+    <div>
+      <div class="sec-h"><h2>我的技能和应用</h2>
+        <div class="tabs"><span class="tab on">常用</span><span class="tab">部门推荐</span><span class="tab">全部</span></div>
+        <span class="hint5">按你最近的使用自动排序 · 可置顶</span>
+        <span class="more">全部技能和应用 →</span></div>
+      <div class="caps">
+        <div class="card cap"><div class="top"><div class="cic" style="background:#5B2BC9">应</div><div><div class="nm">客户应收查询 <span class="pin5">置顶</span></div><div class="kind">技能 · 金蝶 · 本周 9 次</div></div></div><div class="ds">按客户查本月应收和回款，生成 Excel</div><div class="try">试试：查华东某某公司本月应收</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#4A89D1">看</div><div><div class="nm">销售看板</div><div class="kind">应用 · 金蝶 · 本周 7 次</div></div></div><div class="ds">本月各区域签约、回款、逾期一览</div><div class="try">打开应用</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#58C1CB">合</div><div><div class="nm">合同摘要</div><div class="kind">技能 · 知识库 · 本周 5 次</div></div></div><div class="ds">上传合同，提取金额、期限、违约条款</div><div class="try">试试：总结这份合同的付款条件</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#A066CB">差</div><div><div class="nm">差旅标准计算器</div><div class="kind">应用 · 本周 4 次</div></div></div><div class="ds">选城市和天数，算出可报销标准</div><div class="try">打开应用</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#7A8296">对</div><div><div class="nm">供应商对账</div><div class="kind">技能 · 金蝶 · 每周一</div></div></div><div class="ds">自动比对应付和发票，列出差异</div><div class="try">试试：对一下上周的供应商账</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#5B53D9">票</div><div><div class="nm">发票识别</div><div class="kind">技能 · 本周 3 次</div></div></div><div class="ds">识别发票图片，校验真伪和重复</div><div class="try">试试：识别这几张发票</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#3A9AA4">周</div><div><div class="nm">周报生成</div><div class="kind">技能 · 钉钉 · 本周 1 次</div></div></div><div class="ds">汇总本周任务和成果，生成周报</div><div class="try">试试：帮我写本周周报</div></div>
+        <div class="card cap"><div class="top"><div class="cic" style="background:#9C97AE">库</div><div><div class="nm">库存查询</div><div class="kind">应用 · 金蝶 · 本周 1 次</div></div></div><div class="ds">按物料、仓库查实时库存</div><div class="try">打开应用</div></div>
+      </div>
+    </div>
+
+    <div class="bottom">
+      <div>
+        <div class="sec-h"><h2>需要你判断</h2><span class="cnt">4</span><span class="more">全部 →</span></div>
+        <div class="stack">
+          <div class="card dc">
+            <div class="tag"><span class="pill p-warn">金蝶 · 付款申请</span>第 2 / 3 级 · 采购部王五发起 · 40 分钟前</div>
+            <div class="t">付款申请 FK-1203：某某机电 ¥120,000.00</div>
+            <div class="ai"><span class="spark">AI</span><span>合同第 2 期款，发票已到，部门预算还剩 ¥186,000，建议通过。</span></div>
+            <div class="acts"><span class="btn pri">通过</span><span class="btn">驳回</span><span class="btn ghost">看依据</span></div>
+            <div class="src5">来自技能「金蝶待我审批」· 每 15 分钟抓取</div>
+          </div>
+          <div class="card dc">
+            <div class="tag"><span class="pill p-dd">钉钉 · 出差申请</span>销售部赵六 · 2 小时前</div>
+            <div class="t">上海出差 3 天，预计 ¥2,400</div>
+            <div class="ai"><span class="spark">AI</span><span>在差旅标准内（上海 3 天上限 ¥2,700）；拜访的客户已在 CRM 里。</span></div>
+            <div class="acts"><span class="btn">去钉钉审批 ↗</span><span class="btn ghost">看依据</span></div>
+            <div class="src5">来自技能「钉钉待我审批」· 只读，审批回钉钉点</div>
+          </div>
+          <div class="more5">还有 2 件：金蝶费用报销 1 件、交办里新建收款单的写入确认 1 件 ▾</div>
+        </div>
+      </div>
+      <div>
+        <div class="sec-h"><h2>交办中</h2><span class="sub5">与你有关的流程和交给 AI 的事</span><span class="more">全部 →</span></div>
+        <div class="card">
+          <div class="row2"><span class="dot" style="background:var(--red)"></span><div><div class="nm">金蝶采购申请 PR-0456 · 你发起</div><div class="st">卡在财务部李四 2 天，平时 1 天内批完</div><div class="src5">技能「金蝶与我有关的流程」</div></div><span class="r">提醒一下</span></div>
+          <div class="row2"><span class="dot" style="background:var(--accent)"></span><div><div class="nm">钉钉报销单 · 你提交的</div><div class="st">第 2 / 3 级，部门经理已批，等财务</div><div class="src5">技能「钉钉与我有关的流程」</div></div><span class="r">查看 ↗</span></div>
+          <div class="row2"><span class="dot" style="background:var(--accent)"></span><div><div class="nm">12 月华东区应收汇总 · 交给 AI</div><div class="st">第 3 / 5 步 · 等你确认 1 笔收款单</div><div class="bar"><i style="width:60%"></i></div></div><span class="r">查看</span></div>
+          <div class="row2"><span class="dot" style="background:var(--ok)"></span><div><div class="nm">供应商对账 · 每周一 09:00</div><div class="st">上次 12-01 完成，发现 2 处差异</div></div><span class="r">成果</span></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="asst">
+    <div class="ah"><div class="face">AI</div><div class="ttl">助手</div><span class="ctx">当前：首页</span></div>
+    <div class="msgs">
+      <div class="m a">早上好！可以直接点上面的技能，也可以告诉我要什么结果。
+        <div class="sugs"><span class="sug">华东区这个月回款怎么样</span><span class="sug">FK-1203 为什么建议通过</span></div></div>
+      <div class="m u">帮我看看华东区这个月回款情况</div>
+      <div class="m a"><div class="meta">使用技能：客户应收查询 · 金蝶（只读）· 8 秒</div>
+        截至今天，华东区 12 月应收 <b>¥3,420,000</b>，已回款 <b>¥1,960,000</b>（57%）。逾期超过 30 天的有 3 家，合计 ¥410,000。
+        <div class="file"><span class="x">XLS</span><div><div style="font-weight:600">华东区12月回款.xlsx</div><div style="font-size:11px;color:var(--mute)">23 行 · 点击在中间预览</div></div></div>
+        <div class="sugs"><span class="sug">逾期 3 家给我列出来</span><span class="sug">每周一自动发我一份</span></div></div>
+    </div>
+    <div class="composer">
+      <div class="ph">交给助手一件事…</div>
+      <div class="tools"><span class="chip">附件</span><span class="chip">/ 技能</span><span class="send">↑</span></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ============ 屏 1（第四版）：今天 = 需要你 + AI 在替你做 ============ -->
+<section class="screen" id="s1v4">
   <nav class="rail">
     <div class="logo">cz</div>
     <div class="ri on"><span class="ic"></span>今天</div>
