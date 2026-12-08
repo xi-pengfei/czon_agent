@@ -277,6 +277,14 @@
   .tm7{font-size:11.5px;color:var(--brand);font-weight:600}
   .srcs7{display:flex;gap:6px;margin-top:4px} .srcs7 span{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px}
   .ft7{display:flex;gap:14px;font-size:12px;color:var(--sub);padding:7px 0 2px;border-top:1px solid var(--line)} .ft7 span{color:var(--mute)}
+  /* 第八版：简报是负责人看自己业务的动态，不是任务列表 */
+  .plan7 .ph7 b{font-weight:600} .n8{color:var(--brand)}
+  .rf8{margin-left:auto;font-size:12px;color:var(--mute)} .rf8 u{color:var(--brand);text-decoration:none;font-weight:600}
+  .dg8{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;padding:6px 0 8px;border-top:1px solid var(--line)}
+  .dg8 p{font-size:13px;line-height:1.65;color:#3a3550;padding:6px 0} .dg8 b{color:var(--text);font-weight:600}
+  .sk8{display:inline-block;margin-left:6px;font-size:10.5px;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:0 5px;line-height:16px;vertical-align:1px}
+  .ft8{font-size:11.5px;color:var(--mute);padding:7px 0 2px;border-top:1px solid var(--line)}
+  .src8{font-size:11.5px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -301,13 +309,14 @@
     </div>
 
     <div class="card plan7">
-      <div class="ph7"><span class="spark7">AI</span><b>今天的安排</b><span class="m7">根据昨晚抓取的商机、你的钉钉日程、待判断和交办整理 · 07:30</span></div>
-      <div class="it7"><span class="tm7">上午</span><div><b>约宁波某某制造的王经理。</b>昨晚商机雷达发现它中标新产线扩建，明年 3 月开工；它去年在我们这买了 ¥860,000 的设备，王经理 2 个月没拜访了。
-        <div class="srcs7"><span>网络 · 招标公告</span><span>金蝶 · 销售记录</span><span>钉钉 · 拜访日志</span></div></div><span class="btn pri sm">起草拜访邀约</span></div>
-      <div class="it7"><span class="tm7">上午</span><div><b>批 FK-1203 付款申请，约 3 分钟。</b>有一条风险提示：我们对这家供应商付款一直偏晚，见下方卡片。</div><span class="btn sm">去处理</span></div>
-      <div class="it7"><span class="tm7">今天</span><div><b>把 PR-0456 转给代理人。</b>审批人李四休假到周四，这张单 12-12 要下给供应商。</div><span class="btn sm">转给陈会计</span></div>
-      <div class="it7"><span class="tm7">14:00</span><div><b>和华东某某公司开会</b>（钉钉日程）。对方 ¥128,000 已到账，逾期清单和对账单已备好。</div><span class="btn sm">看资料</span></div>
-      <div class="ft7">还有 1 条商机 ▾<span>不需要的可以划掉，AI 会记住</span></div>
+      <div class="ph7"><span class="spark7">AI</span><b><span class="n8">4 件事</span>需要你判断，与你有关的 <span class="n8">4 个流程</span>在进行，其中 1 个卡住了</b><span class="rf8">12 分钟前 · <u>重新感知</u> ↻</span></div>
+      <div class="dg8">
+        <p>你负责的华东区客户里，<b>宁波某某制造中标了新产线扩建</b>，明年 3 月开工。它去年在我们这买了 ¥860,000 的设备，王经理已经 2 个月没拜访。<span class="sk8">商机雷达</span></p>
+        <p>某某机电那笔 ¥120,000 的付款申请在你手上。我们对它付款一直偏晚，<b>它上月起优先给按时付款的客户排产</b>，而 1 月有一批急单要它供货。<span class="sk8">金蝶待我审批</span></p>
+        <p>你发起的采购申请 PR-0456 卡在李四那里，<b>他休假到周四</b>，这张单 12-12 要下给供应商。<span class="sk8">金蝶与我有关的流程</span></p>
+        <p>下午 2 点和华东某某公司开会，对方 ¥128,000 昨天已经到账。<span class="sk8">钉钉日程</span><span class="sk8">客户应收查询</span></p>
+      </div>
+      <div class="ft8">这里只汇总你开启的技能的结果：商机雷达、金蝶待我审批、金蝶与我有关的流程、钉钉日程、客户应收查询</div>
     </div>
 
     <div class="caps">
@@ -334,6 +343,7 @@
               <div class="srcs"><span class="s">金蝶 · 付款记录</span><span class="s">钉钉 · 采购群</span><span class="s">网络 · 它的官网公告</span></div>
             </div>
             <div class="acts"><span class="btn pri">通过</span><span class="btn">驳回</span><span class="btn ghost">看全部依据</span></div>
+            <div class="src8">来自技能「金蝶待我审批」</div>
           </div>
           <div class="card dc">
             <div class="tag"><span class="pill p-dd">出差申请</span>钉钉 · 销售部赵六 · 2 小时前</div>
@@ -342,6 +352,7 @@
               <div class="ln"><span class="spark">AI</span><span>在差旅标准内（上海 3 天上限 ¥2,700）。要拜访的客户上月刚续约 ¥420,000（金蝶），这次是交付回访。</span></div>
             </div>
             <div class="acts"><span class="btn">去钉钉审批 ↗</span><span class="btn ghost">看全部依据</span></div>
+            <div class="src8">来自技能「钉钉待我审批」</div>
           </div>
           <div class="more5">还有 2 件：金蝶费用报销 1、交办里的写入确认 1 ▾</div>
         </div>
