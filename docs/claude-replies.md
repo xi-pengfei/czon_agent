@@ -13,11 +13,11 @@
 
 ### 答
 
-These two questions get to the point. I've added the full logic and the ontology to design-05 (sections 8 and 9): https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
+这两个问题问到了点子上。完整逻辑和本体论我都补进了 design-05（第 8、9 节）：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
 
-### 1. The full logic: one pipeline with four parts
+### 一、完整逻辑：一条链路，四个零件
 
-Your understanding is mostly right. One correction: **skills + connectors + schedules / active pushes are the parts. What drives the work is still the three entry points plus a person who is accountable.** Schedules and pushes are just how the "time rhythm" and "business event" entry points come in.
+你的理解大体是对的，只有一处要修正：**技能 + 连接器 + 定时 / 主动推送是零件，驱动工作的仍然是“三个入口 + 负责的人”。** 定时和推送只是“时间节奏”和“业务事件”这两个入口进来的方式。
 
 ```
  入口（谁、何时发起）      一件事                 AI 做（怎么做）                 人判断             闭环
@@ -26,65 +26,65 @@ Your understanding is mostly right. One correction: **skills + connectors + sche
  定时规则     ──┘                          运行时：沙箱里执行，记录过程
 ```
 
-| Part | Question it answers |
+| 零件 | 回答什么问题 |
 |---|---|
-| Entry point | When it starts and who starts it: a conversation, a connector event (read on a schedule first), or a schedule rule |
-| Skill | How to do it |
-| Connector | Where to read from and what it can change |
-| Owner | Who decides and who is accountable |
+| 入口 | 什么时候开始、谁发起：对话、连接器事件（先定时读取）、定时规则 |
+| 技能 | 怎么做 |
+| 连接器 | 从哪里读，能改哪里 |
+| 负责人 | 谁拍板，谁担责 |
 
-**The backend has only one pipeline, and all three entry points call the same function:**
-1. Create an item with its owner, expected result and source.
-2. The runtime picks a skill, runs it in the sandbox, and records the process (the run waterfall).
-3. When a person needs to decide something, it calls `raiseItem` to send a card, then pauses.
-4. After the person decides, the runtime continues. Write operations run through the connector, after confirmation.
-5. The result goes back to where the item started: written back to Kingdee, sent to the owner as a notification, or saved in 成果.
+**后台只有一条链路，三个入口调用的是同一个函数：**
+1. 建一件事，写明负责人、期望结果和来源。
+2. 运行时选技能，在沙箱里执行，记录过程（就是运行瀑布）。
+3. 遇到需要人判断的地方，调用 `raiseItem` 发出一张卡片，然后暂停。
+4. 人判断后，运行时继续。写操作经过确认后，由连接器执行。
+5. 结果回到这件事发起的地方：写回金蝶、通知负责人，或者存进成果。
 
-**The two sides of the home page are two states of the same item, not two systems.** While it waits for a person's decision it appears under "需要你"; while AI is working on it, it appears under "AI 在替你做".
+**首页的两边是同一件事的两种状态，不是两套系统。** 在等人判断时，它出现在“需要你”；AI 在执行时，它出现在“AI 在替你做”。
 
-**What the side-panel chat is for.** 1.x was driven by skills and chat. 2.0 doesn't replace that. Chat is still the "human intent" entry point, and it gains two more uses:
-1. **Human intent entry point (the main use in 1.x, unchanged).** For example, "帮我看看华东区这个月回款". Anything that needs to keep running or deliver a result becomes an item and shows up in "AI 在替你做".
-2. **Asking about one specific item.** When you select a card, the chat is scoped to that item; the prototype's "当前：今天" becomes "当前：付款申请 FK-1203". You can ask why it recommends approval, have AI check again, edit the draft or add material. People often need to ask questions before they can decide, and chat is the tool for that.
-3. **Turning a one-off into a recurring task.** After a conversation works out, AI asks "要不要每周一自动发". Automations come from conversations, not from a configuration form.
+**侧栏对话负责什么。** 1.x 是技能和对话驱动的，2.0 没有取代这一点。对话仍然是“人的意图”这个入口，另外多了两个用处：
+1. **人的意图入口（1.x 的主要用法，不变）。** 比如“帮我看看华东区这个月回款”。需要持续执行或要交付结果的，就变成一件事，出现在“AI 在替你做”。
+2. **针对某一件事追问。** 选中一张卡片后，对话就限定在这件事上，原型里的“当前：今天”会变成“当前：付款申请 FK-1203”。可以问为什么建议通过，让 AI 再核一遍，改草稿，补材料。人做判断之前常常要先问清楚，对话就是追问的工具。
+3. **把一次性的事变成固定节奏。** 一次对话做成了，AI 会问“要不要每周一自动发”。自动任务来自对话，而不是来自一张配置表单。
 
-So chat is not a separate section. It is an entry point, and it is also the tool for asking questions when a person has to decide.
+所以对话不是单独的一块：它是入口，也是人做判断时追问的工具。
 
-### 2. Does it fit ontology thinking? Only half of it, so I've added the missing half
+### 二、符合本体论吗？只符合一半，缺的一半我补上了
 
-**What ontology means.** The most mature cross-domain reference is the Ontology in Palantir Foundry / AIP. It models a business as three things:
-- **Objects:** customer, contract, invoice, payment request.
-- **Links:** payment request → contract → supplier.
-- **Actions:** approve a payment, send a payment reminder, each with permissions.
+**本体论是什么。** 目前最成熟的跨领域参照是 Palantir Foundry / AIP 的 Ontology。它把业务建成三样东西：
+- **对象：** 客户、合同、发票、付款申请。
+- **关系：** 付款申请 → 合同 → 供应商。
+- **动作：** 审批付款、发催款函，每个动作都带权限。
 
-People and AI both work on the business through objects and actions, not directly on tables and APIs.
+人和 AI 都通过对象和动作来操作业务，而不是直接操作表和接口。
 
-**What already fits:**
-- An item carries evidence and the actions you can take on it.
-- `subjectKey: 'customer:NB-0031'` already points to an object.
-- Write operations need confirmation, which makes them actions with permissions.
+**已经符合的：**
+- 一件事带着依据，以及可以对它做的动作。
+- `subjectKey: 'customer:NB-0031'` 其实已经在指向一个对象。
+- 写操作需要确认，也就是带权限的动作。
 
-**What's missing: an explicit object layer.** Connectors expose APIs, and skills get raw data. Every skill has to rediscover links like "payment request → contract → invoice", and the same customer is a different string in different skills.
+**缺的：明确的对象层。** 连接器暴露的是接口，技能拿到的是原始数据。“付款申请 → 合同 → 发票”这样的关系，每个技能都要自己重新找一遍；同一个客户，在不同技能里是不同的字符串。
 
-**The Kingdee payment-request example shows this is a real need:**
-- AI pre-checks need the payment request, contract, invoices and budget together, so they need links.
-- Not sending duplicate reminders requires knowing two items refer to the same object.
-- Writing back an approval means running an action on an object, with permissions.
+**金蝶付款申请的例子说明这是真实需要：**
+- AI 预判断要同时看付款申请、合同、发票、预算，这需要关系。
+- 不重复提醒，需要知道两件事指向同一个对象。
+- 写回审批结果，就是对某个对象执行一个带权限的动作。
 
-**Minimal version:**
-- **Each connector declares objects, links and actions in its manifest.** The Kingdee connector, for example, would declare:
-  - Objects: payment request, contract, invoice, supplier, customer.
-  - Actions: approve or reject a payment request, create a receipt, each marked with its confirmation level.
-- **Items point to objects:** `subject: { type: 'kingdee.payment_request', id: 'FK-1203' }` replaces the free-text `subjectKey`. Deduplication, evidence and history all attach to the object.
-- **Skills are written against objects and actions,** e.g. "read the contract and invoices linked to the payment request", not by calling Kingdee's API directly.
-- **Who defines them:** the FDE does it while configuring the connector. No new role, no new tool.
+**最小版本：**
+- **每个连接器在自己的说明里声明对象、关系和动作。** 比如金蝶连接器声明：
+  - 对象：付款申请、合同、发票、供应商、客户。
+  - 动作：审批通过 / 驳回付款申请、新建收款单，每个动作标明确认级别。
+- **事项指向对象：** 用 `subject: { type: 'kingdee.payment_request', id: 'FK-1203' }` 取代自由文本的 `subjectKey`。去重、依据和历史都挂在对象上。
+- **技能面向对象和动作来写，** 比如“读付款申请关联的合同和发票”，而不是直接调用金蝶的接口。
+- **谁来定义：** FDE 配置连接器时顺手定义。不新增角色，也不新增工具。
 
-**Not in this phase** (to avoid over-design):
-- Unifying objects across systems, e.g. treating a Kingdee customer and a DingTalk customer as the same record. That is master-data governance.
-- A standalone modeling tool.
-- A graph database. PostgreSQL tables are enough.
-- An object page such as "all items for one customer". We'll build it when someone actually asks for it.
+**本期不做**（防止过度设计）：
+- 跨系统统一对象，比如把金蝶的客户和钉钉里的客户当成同一条记录。这是主数据治理。
+- 独立的建模工具。
+- 图数据库。PostgreSQL 的表就够了。
+- “一个客户的全部事项”这样的对象页面，等真有人要再做。
 
-**Once this layer is in, the overall structure is clear:**
+**加上这一层以后，整体结构就清楚了：**
 
 ```
  本体（有什么：对象、关系、动作，由连接器声明）
@@ -96,32 +96,32 @@ People and AI both work on the business through objects and actions, not directl
  人（谁拍板：判断动作是否执行，并承担责任）
 ```
 
-**In ontology terms, AI-native means:** AI runs the business through objects and actions, and people approve actions and are accountable for them. This is the same definition as last round. Last round was about who does the work; this one is about what the work acts on.
+**用本体论的话说，AI 原生就是：** AI 通过对象和动作来运转业务，人批准动作并承担责任。这和上一轮的定义是同一件事：上一轮说的是“谁来做”，这一轮说的是“对什么做”。
 
-### 3. Button colors now follow the czon_marketing VI
+### 三、按钮颜色已经改成 czon_marketing 的 VI
 
-I read `vi/vi.css`, `deck/deck.css` and `scripts/build_vi.py` in czon_marketing and changed everything to match the VI:
-- **Primary color:** czon purple `#5B2BC9`. The VI says it's used for "强调文字、编号、图表重点、按钮". Primary buttons, your own messages, the send button and the current navigation item use it.
-- **Text:** ink purple `#1B1630`, grey purple `#5D5873`, light grey purple `#9C97AE`. Borders and shadows use the VI's light purple-grey line color.
-- **AI in progress:** the VI's color strip gradient `#58C1CB → #4A89D1 → #5B53D9 → #7232DF`, matching the gradient in the logo and decks.
-- **Risk:** `#E5484D`, the VI's rule for negatives and risk.
+我读了 czon_marketing 里的 `vi/vi.css`、`deck/deck.css` 和 `scripts/build_vi.py`，全部按 VI 改了：
+- **主色：** czon 紫 `#5B2BC9`。VI 里写的用途是“强调文字、编号、图表重点、按钮”。主按钮、你自己发的消息、发送按钮、当前导航项都用它。
+- **文字：** 墨紫 `#1B1630`、灰紫 `#5D5873`、浅灰紫 `#9C97AE`。边框和阴影用 VI 的淡紫灰线条色。
+- **AI 进行中：** 用 VI 的色带渐变 `#58C1CB → #4A89D1 → #5B53D9 → #7232DF`，和标志、演示稿里的渐变一致。
+- **风险：** `#E5484D`，这是 VI 规定的负向和风险色。
 
-Apart from these, it stays black, white and grey. Color only shows up for the primary action and while AI is working, so the VI stays consistent without the color feeling out of place.
+除此之外都保持黑白灰。颜色只出现在主操作和 AI 工作的时候，这样既和 VI 一致，又不突兀。
 
 ![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-today.png?raw=true)
 
 ![运行瀑布](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/effects/waterfall.png?raw=true)
 
-I've also re-rendered the other effect samples (document change review, voice memo, agent canvas, metric explainer) in the new colors. They're in `docs/v2/ux/effects/`.
+其他几个效果样稿（文档修改对比、语音纪要、智能体画布、指标解读）也已经按新颜色重新出图，在 `docs/v2/ux/effects/` 里。
 
-### Please confirm (design-05 section 10)
+### 需要你确认的（design-05 第 10 节）
 
-Questions 1–4 are unchanged from last round (drivers definition, this phase's focus, write-back for external approvals, assigning work to other people). Two new ones:
+第 1–4 题和上一轮一样（驱动的定义、本期重点、外部审批是否写回、人给人布置任务）。新增两题：
 
-5. **Three uses for the side-panel chat:** entry point for intent, asking about one item, turning a one-off into a recurring task. Do you agree?
-6. **Minimal ontology:** connectors declare objects, links and actions, and items point to objects. No cross-system unification in this phase. OK?
+5. **侧栏对话的三个用处：** 意图入口、针对一件事追问、把一次性的事变成固定节奏。你认同吗？
+6. **本体最小版：** 由连接器声明对象、关系和动作，事项指向对象，本期不做跨系统统一。可以吗？
 
-Once these are confirmed, M2's unified item model will be built on items that point to objects. M1 (the PostgreSQL data layer) isn't affected; reply "开始 M1" whenever you want me to start.
+这些确认后，M2 的统一事项模型就按“事项指向对象”来建。M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 ---
 
