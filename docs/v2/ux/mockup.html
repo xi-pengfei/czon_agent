@@ -167,38 +167,38 @@
   .note{position:fixed;left:90px;bottom:10px;font-size:11px;color:#a0a7b8}
 
   /* ===== 第四版视觉：参照 Detent UI 的思路（浅色、细边、轻阴影、墨色为主，只有 AI 在工作时才有颜色） ===== */
-  :root{--bg:#fafafa;--panel:#fff;--line:rgba(9,9,11,.08);--text:#18181b;--sub:#52525b;--mute:#a1a1aa;
-    --accent:#18181b;--accent-soft:#f4f4f5;--radius:12px;--ai:linear-gradient(90deg,#7c8cff,#c084fc,#f0abfc)}
+  :root{--bg:#FAF9FD;--panel:#fff;--line:rgba(60,40,140,.10);--text:#1B1630;--sub:#5D5873;--mute:#9C97AE;
+    --accent:#1B1630;--accent-soft:#F1EFF7;--radius:12px;--ai:linear-gradient(90deg,#7c8cff,#c084fc,#f0abfc)}
   body{letter-spacing:-.01em;background:var(--bg)}
   .rail{background:var(--bg);border-right:1px solid var(--line);color:#71717a}
-  .logo{background:#18181b;border-radius:10px;font-size:14px}
+  .logo{background:#1B1630;border-radius:10px;font-size:14px}
   .ri{color:#71717a;border-radius:10px}
   .ri .ic{border-width:1.4px;border-radius:6px}
-  .ri.on{background:#fff;color:#18181b;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(9,9,11,.05)}
+  .ri.on{background:#fff;color:#1B1630;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(60,40,140,.05)}
   .ri .badge{background:#ef4444}
   .avatar{background:#e4e4e7;color:#3f3f46}
-  .card{border:1px solid var(--line);box-shadow:0 1px 2px rgba(9,9,11,.04)}
-  .btn{border-radius:8px;border-color:var(--line);box-shadow:0 1px 1px rgba(9,9,11,.03)}
-  .btn.pri{background:#18181b;border-color:#18181b}
+  .card{border:1px solid var(--line);box-shadow:0 1px 2px rgba(60,40,140,.04)}
+  .btn{border-radius:8px;border-color:var(--line);box-shadow:0 1px 1px rgba(60,40,140,.03)}
+  .btn.pri{background:#1B1630;border-color:#1B1630}
   .btn.ghost{color:var(--sub);box-shadow:none}
   .btn.danger{color:#dc2626}
   .sec-h .more,.row2 .r,.row .r{color:var(--sub)}
-  .tab.on{background:#fff;color:#18181b;box-shadow:0 0 0 1px var(--line)}
+  .tab.on{background:#fff;color:#1B1630;box-shadow:0 0 0 1px var(--line)}
   .pill{font-weight:500;border-radius:6px}
   .p-acc{background:#f4f4f5;color:#3f3f46}
   .ai{background:#fafafa;border:1px solid var(--line)}
   .ai .spark,.briefbox .spark{background:var(--ai)}
   .bar{background:#f4f4f5;height:4px}
   .bar i{background:var(--ai);background-size:200% 100%}
-  .m.u{background:#18181b}
+  .m.u{background:#1B1630}
   .m.a{background:#f4f4f5}
   .ctx{color:var(--sub);background:#f4f4f5}
   .ah .face{background:var(--ai);color:#fff}
-  .send{background:#18181b}
-  .composer{box-shadow:0 1px 2px rgba(9,9,11,.04),0 4px 16px rgba(9,9,11,.04)}
-  .lv.cur{background:#18181b}
-  .ib.on{border-color:rgba(9,9,11,.18);box-shadow:0 0 0 3px #f4f4f5}
-  .ck.n{border-color:#18181b}
+  .send{background:#1B1630}
+  .composer{box-shadow:0 1px 2px rgba(60,40,140,.04),0 4px 16px rgba(60,40,140,.04)}
+  .lv.cur{background:#1B1630}
+  .ib.on{border-color:rgba(60,40,140,.18);box-shadow:0 0 0 3px #f4f4f5}
+  .ck.n{border-color:#1B1630}
   .confirm{border:1px solid #fcd9a8;background:#fffbf5}
   th{background:#fafafa}
   /* 今天（第四版） */
@@ -210,7 +210,7 @@
   .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;flex:1;min-height:0}
   .colh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
   .colh .who{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600}
-  .who.me{background:#18181b;color:#fff} .who.ai{background:var(--ai);color:#fff}
+  .who.me{background:#1B1630;color:#fff} .who.ai{background:var(--ai);color:#fff}
   .colh h2{font-size:15px;font-weight:600}
   .colh .n{color:var(--mute);font-size:12.5px}
   .colh .more{margin-left:auto;color:var(--sub);font-size:12px}
@@ -237,12 +237,12 @@
   .okd{width:8px;height:8px;border-radius:50%;background:#22c55e}
   .clk{width:8px;height:8px;border-radius:50%;border:1.5px solid #a1a1aa}
   .tools-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--mute);font-size:12px}
-  .tool{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px 4px 5px;color:var(--text);font-size:12px;box-shadow:0 1px 1px rgba(9,9,11,.03)}
+  .tool{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px 10px 4px 5px;color:var(--text);font-size:12px;box-shadow:0 1px 1px rgba(60,40,140,.03)}
   .tool i{width:18px;height:18px;border-radius:5px;display:inline-block;background:#e4e4e7}
 
-  /* VI 主色：克莱因蓝 #002fa7（沿用 1.x 前端），替换黑色主按钮 */
-  :root{--brand:#002fa7;--brand-soft:#edf3ff;--ai:linear-gradient(90deg,#002fa7,#4f6bff,#9b8cff)}
-  .btn.pri{background:var(--brand);border-color:var(--brand);box-shadow:0 1px 2px rgba(0,47,167,.25)}
+  /* VI 主色：czon 紫 #5B2BC9（czon_marketing 视觉规范：主色用于强调、按钮）；文字墨紫 #1B1630；AI 进行中用 VI 色带渐变 */
+  :root{--brand:#5B2BC9;--brand-soft:#F3EFFC;--ai:linear-gradient(90deg,#58C1CB,#4A89D1,#5B53D9,#7232DF)}
+  .btn.pri{background:var(--brand);border-color:var(--brand);box-shadow:0 1px 2px rgba(91,43,201,.25)}
   .logo,.send,.m.u,.lv.cur,.who.me{background:var(--brand)}
   .ck.n{border-color:var(--brand)}
   .ri.on{color:var(--brand)}

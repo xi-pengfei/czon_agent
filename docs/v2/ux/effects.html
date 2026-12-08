@@ -5,13 +5,13 @@
 <title>czon 2.0 · 界面效果样稿</title>
 <style>
   :root{
-    --brand:#002fa7; --brand-hover:#00247f; --brand-soft:#edf3ff; --brand-line:#d6e1fa;
-    --ink:#18181b; --ink-2:#52525b; --ink-3:#a1a1aa; --line:rgba(9,9,11,.08);
-    --surface:#fff; --surface-2:#fafafa; --tray:#f4f4f5;
-    --ok:#13795b; --ok-soft:#eaf7f1; --danger:#be3128; --danger-soft:#fff0ef; --warn:#9a5b00; --warn-soft:#fff6df;
-    --ai:linear-gradient(90deg,#002fa7,#4f6bff,#9b8cff,#4f6bff,#002fa7);
-    --shadow-raised:0 1px 2px rgba(9,9,11,.05),0 0 0 1px var(--line);
-    --shadow-float:0 1px 2px rgba(9,9,11,.05),0 12px 32px -8px rgba(9,9,11,.12),0 0 0 1px var(--line);
+    --brand:#5B2BC9; --brand-hover:#4A22A8; --brand-soft:#F3EFFC; --brand-line:#E2D9F7;
+    --ink:#1B1630; --ink-2:#5D5873; --ink-3:#9C97AE; --line:rgba(60,40,140,.10);
+    --surface:#fff; --surface-2:#FAF9FD; --tray:#F1EFF7;
+    --ok:#13795b; --ok-soft:#eaf7f1; --danger:#E5484D; --danger-soft:#fff0ef; --warn:#9a5b00; --warn-soft:#fff6df;
+    --ai:linear-gradient(90deg,#58C1CB,#4A89D1,#5B53D9,#7232DF,#5B53D9,#4A89D1,#58C1CB);
+    --shadow-raised:0 1px 2px rgba(60,40,140,.05),0 0 0 1px var(--line);
+    --shadow-float:0 1px 2px rgba(60,40,140,.05),0 12px 32px -8px rgba(60,40,140,.12),0 0 0 1px var(--line);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f4f4f5;color:var(--ink);font-size:13px;line-height:1.5;letter-spacing:-.01em}
@@ -25,7 +25,7 @@
   .tray>.card{border-radius:16px}
   .btn{height:32px;padding:0 14px;border-radius:9px;border:0;background:var(--surface);box-shadow:var(--shadow-raised);font:inherit;font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:transform .1s}
   .btn:active{transform:scale(.97)}
-  .btn.pri{background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(0,47,167,.25)}
+  .btn.pri{background:var(--brand);color:#fff;box-shadow:0 1px 2px rgba(91,43,201,.25)}
   .btn.pri:hover{background:var(--brand-hover)}
   .btn.ghost{box-shadow:none;background:transparent;color:var(--ink-2)}
   .kbd{font-size:10.5px;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 4px;line-height:15px}
@@ -46,7 +46,7 @@
   .wf-sum .bar i{display:block;height:100%}
   .wf-sum .lg{display:flex;gap:14px;margin-top:7px;font-size:11.5px;color:var(--ink-2)}
   .wf-sum .lg em{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-0px}
-  .c-model{background:#7d93e6} .c-tool{background:#002fa7} .c-wait{background:repeating-linear-gradient(135deg,#f2c46b 0 4px,#f8dda3 4px 8px)} .c-know{background:#b9c6f2}
+  .c-model{background:#4A89D1} .c-tool{background:#5B2BC9} .c-wait{background:repeating-linear-gradient(135deg,#f2c46b 0 4px,#f8dda3 4px 8px)} .c-know{background:#b9c6f2}
   .wf-axis{display:grid;grid-template-columns:240px 1fr 64px;padding:0 20px 4px;font-size:10.5px;color:var(--ink-3)}
   .wf-axis .ticks{display:flex;justify-content:space-between}
   .wf-row{display:grid;grid-template-columns:240px 1fr 64px;align-items:center;padding:7px 20px;border-top:1px solid var(--line);transition:background .3s}
