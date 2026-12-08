@@ -4,6 +4,48 @@
 
 ---
 
+## 第 21 轮 · 2026-12-08 · 简报标题“此刻”、简约、清理
+
+### 问
+
+标题不能是张三 这句话 啊 你用AI NATIVE de silu 改一个  张三那个是一事件啊  2 我的搭档不错 3 全部 技能｜应用 这种格式 尽量简约 4、你帮我清理UI 我看没有给我设计图啊 2 我的搭档不错 3帮我清理
+
+### 答
+
+改好了，见 design-05 第 15 节。
+
+![首页第十版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/home-10.png?raw=true)
+
+### 1. 简报的标题叫“此刻”
+
+你说得对，“张三，回款走到 57%……”是一件事，不能当标题。“此刻”说的是这一块本身：你负责的业务现在正在发生什么，随技能更新。
+
+标题旁边是一句小提示，像朋友随口一说：“离月底还有 23 天，回款才过半，催款函可以先热热身了。”这是提示，不是事件，事实仍然只来自技能的输出和时间。
+
+### 2. 我的搭档
+
+保留。
+
+### 3. 全部 技能｜应用
+
+右侧改成“全部 技能｜应用”，“技能”“应用”分别对应左侧导航。
+
+### 4. 清理
+
+**界面：**
+- 去掉了简报底部那一长串技能定时说明，标题右侧的“08:15 商机雷达刚更新”已经够了。
+- 判断卡片顶部的彩色标签改成了普通文字。
+
+**原型和截图：**
+- 原型里的旧首页（第二、四、五版）删掉了。
+- 旧截图移到了 `docs/v2/ux/history/`，问答记录和设计文档里的图片链接都已经改过去。
+
+**你没看到设计图，我猜是 GitHub 的图片缓存：** 之前每一版都用同一个文件名 `01-home.png`，GitHub 可能一直显示旧图，或者显示不出来。以后每一版用新文件名（这次是 `home-10.png`），就不会再出现这种情况。如果这张图还是看不到，告诉我你是在哪个页面看的。
+
+如果你说的“设计图”还包括判断、交办、技能、应用、成果这几个页面，告诉我，我下一轮按同样的风格一起画出来。
+
+---
+
 ## 第 20 轮 · 2026-12-08 · 朋友式开场、简报自动更新、我的搭档
 
 ### 问
@@ -16,7 +58,7 @@
 
 三点都改了，见 design-05 第 14 节：
 
-![首页第九版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home.png?raw=true)
+![首页第九版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-9.png?raw=true)
 
 ### 1. 开场像朋友
 
@@ -81,7 +123,7 @@
 
 ### 1. 简报
 
-![首页第八版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home-v8.png?raw=true)
+![首页第八版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-8.png?raw=true)
 
 - **第一行恢复了数字：** “4 件事需要你判断，与你有关的 4 个流程在进行，其中 1 个卡住了”。
 - **下面是几段话，不是列表，也没有按钮。** 像负责人在看自己业务的动态，用来帮自己决策、提醒自己安排事情。
@@ -153,7 +195,7 @@
 
 明白了，是我理解错了。你说的是**顶部简报太简单，应该加入工作安排**，商机是安排的来源之一，不是“需要你判断”里的一条。已经改了（design-05 第 12.5 节）：
 
-![首页第七版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home-v7.png?raw=true)
+![首页第七版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-7.png?raw=true)
 
 **顶部的一句话简报换成了“今天的安排”：**
 - **上午：约宁波某某制造的王经理。** 昨晚商机雷达发现它中标了新产线扩建；它去年在我们这买了 ¥860,000 的设备；王经理 2 个月没拜访了。按钮是“起草拜访邀约”。
@@ -190,7 +232,7 @@
 
 五点都已经改进设计和原型，写在 design-05 新增的第 12 节：https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/design-05-work-drivers.md
 
-![首页第六版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home-v6.png?raw=true)
+![首页第六版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-6.png?raw=true)
 
 ### 1. 抓取技能的结果给谁看、怎么不乱（你说的商机那个细节，我替你往下想了）
 
@@ -287,7 +329,7 @@ M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 ### 二、改成什么样
 
-![首页第五版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home-v5.png?raw=true)
+![首页第五版](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-5.png?raw=true)
 
 **上面是焦点：我的技能和应用。**
 - 分常用、部门推荐、全部三栏，首页放 8 个，其余收进“技能”“应用”页。
@@ -446,7 +488,7 @@ M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 除此之外都保持黑白灰。颜色只出现在主操作和 AI 工作的时候，这样既和 VI 一致，又不突兀。
 
-![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-today.png?raw=true)
+![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-4-today.png?raw=true)
 
 ![运行瀑布](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/effects/waterfall.png?raw=true)
 
@@ -529,7 +571,7 @@ M1（PostgreSQL 数据层）不受影响，你说“开始 M1”我就开始。
 
 **1. 主按钮已改成 VI 色。** 用的是 1.x 前端里的克莱因蓝 `#002fa7`，主按钮、你发出的消息、发送键、当前导航都换了，其余保持黑白灰：
 
-![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-today.png?raw=true)
+![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-4-today.png?raw=true)
 
 **2. 按 Detent 的效果做了 5 个样稿，都换成了我们的业务场景**（打开 `docs/v2/ux/effects.html` 可以真的点、真的动）：
 
@@ -600,7 +642,7 @@ M1（PostgreSQL 数据层）不受这些影响，回复“开始 M1”随时开�
 - **右：AI 在替你做（AI）。** 进行中、今天已完成、接下来。
 - **每件事只属于一个主体。** “AI 建议先做”这一块取消。
 
-![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-today.png?raw=true)
+![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-4-today.png?raw=true)
 
 每条事项都写清楚**来源**：来自我的哪个交办，或者来自哪个自动任务、是哪个部门配置的。这样谁在推动这件事一目了然。
 
@@ -757,7 +799,7 @@ M1（PostgreSQL 数据层）不受这些影响，回复“开始 M1”随时开�
 
 ### 五、新的首页：“今天”
 
-![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-today.png?raw=true)
+![今天](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-4-today.png?raw=true)
 
 从上到下：**AI 简报**（今天有 3 件事需要你，大约 4 分钟）→ **需要你**（重心：写入确认带依据、审批带 AI 预审、助手提问可以在卡片里直接回答）→ **进行中**（异常标红排前、正常折叠）+ **AI 建议先做**（写明为什么、用什么、多久、会不会对外发出）→ 底部一行**常用**能力。右侧助手：“说结果就行，我来决定用哪个技能和系统”。
 
@@ -765,7 +807,7 @@ M1（PostgreSQL 数据层）不受这些影响，回复“开始 M1”随时开�
 
 被替代的第二版（能力优先）留作对比：
 
-![第二版首页](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home-v2-capabilities-first.png?raw=true)
+![第二版首页](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-1-capabilities-first.png?raw=true)
 
 ### 六、需要你帮我想清楚的问题
 
@@ -818,7 +860,7 @@ M1（PostgreSQL 数据层）不受这些问题影响，你回复“开始 M1”�
 
 **第一屏：首页。** 技能和应用占最大、最靠上的区域，每张卡片带一句“试试”，点一下就交给右侧助手；下方左边是“需要你判断”，右边是“交办中”。
 
-![首页](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/01-home.png?raw=true)
+![首页](https://github.com/xi-pengfei/czon_agent/blob/czon_agent2/docs/v2/ux/history/home-1-capabilities-first.png?raw=true)
 
 **第二屏：交办中的任务。** 左边是 AI 拆好的计划清单（还写明代表谁执行、用了哪个技能、花了多少额度、沙箱权限），中间是成果画布，写入金蝶前的确认卡片也在这里，右侧助手陪着。
 
