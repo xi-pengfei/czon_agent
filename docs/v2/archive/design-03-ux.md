@@ -1,10 +1,13 @@
 # czon_agent 2.0 设计文档 03：交互设计（AI 原生门户）
 
+> **已归档（2026-12-08 第 24 轮）：** 这份是讨论过程中的设计稿，其中有被撤回和取代的内容。以 [../README.md](../README.md) 的设计共识为准。
+
+
 - 状态：草案第四版（2026-12-08：首页回到“我 / AI”两个主体；主动推送的内容来自配置好的自动任务，不由 AI 凭空提出；“需要你”逐条列出不合并；钉钉只做单向接收；视觉改为浅色细边）
 - **第 16 轮修正：** 首页回到第一版（能力优先）的结构，下面的“需要你判断 / 交办中”由抓取技能从金蝶、钉钉等系统取数，见 design-05 第 11 节和 ux/home-12.png。本文第 6.2 节“今天”首页作为对照保留
 - 日期：2026-12-08
-- 设计稿：[ux/mockup.html](ux/mockup.html)（浏览器打开，地址后加 `#s1`、`#s2`、`#s3` 切换三屏），截图见下文；旧版首页截图在 ux/history/
-- 文档索引和已确认的决定：[README.md](README.md)
+- 设计稿：[ux/mockup.html](../ux/mockup.html)（浏览器打开，地址后加 `#s1`、`#s2`、`#s3` 切换三屏），截图见下文；旧版首页截图在 ux/history/
+- 文档索引和已确认的决定：[README.md](../README.md)
 
 ---
 
@@ -166,7 +169,7 @@ await platform.raiseItem({
 
 ### 6.2 首页“今天”
 
-![今天](ux/history/home-4-today.png)
+![今天](../ux/history/home-4-today.png)
 
 - **顶部一行：** 几件事需要你、其中几件高优先级、AI 正在做几项、今天完成几项。
 - **左：需要你。** 本例五件，逐条列出：写入确认（来自我的交办）、对账异常（来自财务部配置的自动任务）、技能发布审批、逾期提醒（来自自动任务）、助手提问。每条都有优先级、依据、来源和直接可做的动作。
@@ -176,7 +179,7 @@ await platform.raiseItem({
 
 被替代的第二版（能力优先）留作对比：
 
-![第二版首页](ux/history/home-1-capabilities-first.png)
+![第二版首页](../ux/history/home-1-capabilities-first.png)
 
 ### 6.3 左侧栏
 
@@ -190,9 +193,9 @@ await platform.raiseItem({
 
 任务详情和审批详情沿用第二版的结构，换成新的视觉：
 
-![任务详情](ux/02-task.png)
+![任务详情](../ux/02-task.png)
 
-![需要我与审批](ux/03-inbox-approval.png)
+![需要我与审批](../ux/03-inbox-approval.png)
 
 ### 6.4 其他页面（文字说明，设计稿下一轮补）
 
@@ -211,7 +214,7 @@ await platform.raiseItem({
 
 ### 6.5 视觉
 
-效果样稿见 [ux/effects.html](ux/effects.html)（运行瀑布、文档修改对比、语音纪要、智能体画布、指标解读）。
+效果样稿见 [ux/effects.html](../ux/effects.html)（运行瀑布、文档修改对比、语音纪要、智能体画布、指标解读）。
 
 参照 [Detent UI](https://detentui.com/components) 的设计思路（只借鉴思路，不使用它的代码和付费组件）：
 
